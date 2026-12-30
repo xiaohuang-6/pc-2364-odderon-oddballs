@@ -34,27 +34,31 @@ plt.rcParams.update({
 
 def fig1_herglotz() -> None:
     t3 = json.loads((DATA / "results_t3.json").read_text(encoding="utf-8"))
-    rows_3pi = t3["part_A_nogo_counterexamples"]["threshold_3pi"]
-    rows_rw = t3["part_A_nogo_counterexamples"]["threshold_rhow"]
+    f3 = t3["part_A_nogo_counterexamples"]["family_3pi"]
+    frw = t3["part_A_nogo_counterexamples"]["family_rhow"]
+    rows_3pi = f3["eta_family_rows"]
+    rows_rw = frw["eta_family_rows"]
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.4))
 
-    # Left: Collapse of Gamma_BW as s2 -> M^2+ (two-step Herglotz counterexample)
-    deltas_3pi = [float(r["s2_over_M2"]) - 1.0 for r in rows_3pi[1:]]
-    gam_3pi = [float(r["Gamma_BW_GeV"]) for r in rows_3pi[1:]]
-    deltas_rw = [float(r["s2_over_M2"]) - 1.0 for r in rows_rw[1:]]
-    gam_rw = [float(r["Gamma_BW_GeV"]) for r in rows_rw[1:]]
+    # Left: Exact vanishing-height family h2(delta) = eta / ln(1/delta) (eta = 1.0) vs asymptotic law
+    deltas_3pi = [float(r["delta"]) for r in rows_3pi]
+    gam_3pi = [float(r["Gamma_BW_GeV"]) for r in rows_3pi]
+    asymp_3pi = [float(r["Gamma_BW_asymp_GeV"]) for r in rows_3pi]
+    deltas_rw = [float(r["delta"]) for r in rows_rw]
+    gam_rw = [float(r["Gamma_BW_GeV"]) for r in rows_rw]
 
-    ax1.loglog(deltas_3pi, gam_3pi, "o-", color="#1f77b4", lw=2, ms=6, label=r"$t_0 = 9m_\pi^2$ (2-step Herglotz)")
-    ax1.loglog(deltas_rw, gam_rw, "s--", color="#d62728", lw=2, ms=6, label=r"$t_0 = (m_\rho+m_\omega)^2$ (2-step Herglotz)")
-    ax1.axhline(float(rows_3pi[0]["Gamma_BW_GeV"]), color="#1f77b4", ls=":", lw=1.2, label=r"Single-step $9m_\pi^2$")
-    ax1.axhline(float(rows_rw[0]["Gamma_BW_GeV"]), color="#d62728", ls=":", lw=1.2, label=r"Single-step $\rho\omega$")
+    ax1.loglog(deltas_3pi, gam_3pi, "o-", color="#1f77b4", lw=2, ms=5.5, label=r"$t_0 = 9m_\pi^2$, $h_2=1/\ln(1/\delta)$")
+    ax1.loglog(deltas_3pi, asymp_3pi, ":", color="#1f77b4", lw=1.3, label=r"Asymp. $(\pi M h_{1,\infty}/\eta)\,\delta\ln(1/\delta)$")
+    ax1.loglog(deltas_rw, gam_rw, "s--", color="#d62728", lw=2, ms=5.5, label=r"$t_0 = \rho\omega$, $h_2=1/\ln(1/\delta)$")
+    ax1.axhline(float(f3["single_step_baseline"]["Gamma_BW_GeV"]), color="#1f77b4", ls="-.", lw=0.9, alpha=0.6, label=r"Single-step $9m_\pi^2$ ($0.482$ GeV)")
+    ax1.axhline(float(frw["single_step_baseline"]["Gamma_BW_GeV"]), color="#d62728", ls="-.", lw=0.9, alpha=0.6, label=r"Single-step $\rho\omega$ ($1.800$ GeV)")
     ax1.invert_xaxis()
     ax1.set_xlabel(r"Second-step gap $\delta = s_2 / M^2 - 1$")
     ax1.set_ylabel(r"Narrow-width $\Gamma_{\mathrm{BW}}$ [GeV]")
-    ax1.set_title(r"(a) Exact No-Go: $\inf \Gamma_{\mathrm{BW}} = 0$ as $s_2 \to M^2+$")
+    ax1.set_title(r"(a) Exact No-Go ($\eta=1.0$): $\Gamma_{\mathrm{BW}} \sim \delta\ln(1/\delta) \to 0$")
     ax1.grid(True, which="both", alpha=0.25)
-    ax1.legend(loc="lower left")
+    ax1.legend(loc="lower left", fontsize=7.0)
 
     # Right: Chew-Frautschi plot (M^2, J) of lattice & model oddballs vs Pomeron/omega
     spectra = t3["part_C_scale_invariant_regge_diagnostics"]["spectra_diagnostics"]

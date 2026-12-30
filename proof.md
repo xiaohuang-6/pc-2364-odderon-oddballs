@@ -81,30 +81,100 @@ requiring forward decoupling $\Gamma_{\alpha_O}^2(t) \sim (-t)^N$ ($N \ge 1$ int
 
 ---
 
-## 3. Theorem 3 — Exact Herglotz Continuation: No-Go Theorem, Excess Bound, and Scale-Invariant Regge Diagnostics
+## 3. Theorem 3 — Exact Herglotz Continuation: No-Go Theorem, Finite $\mathrm{Im}\,\alpha(M^2)$ Bound, and Scale-Invariant Regge Diagnostics
 
 Implemented in `scripts/prove_theorem_3.py` $\to$ `data/results_t3.json`; cross-checked in `cpp/crosscheck.cpp`.
 
-### 3.1 Exact No-Go Theorem ($\inf \Gamma_{\mathrm{BW}} = 0$)
+### 3.1 Exact No-Go Theorem ($\inf \Gamma_{\mathrm{BW}} = 0$) via Vanishing-Height Family
 
-For a once-subtracted Herglotz function $\alpha(t) = \alpha(0) + b t + \frac{t}{\pi}\int_{t_0}^\infty \frac{\rho(s)}{s(s-t)}\,ds$ ($b \ge 0$, $\rho(s) = \mathrm{Im}\,\alpha(s+i0^+) \ge 0$), matching $\alpha(0) = 0.95$, $\alpha'(-0.6\,\mathrm{GeV}^2) = 0.25\,\mathrm{GeV}^{-2}$, and $\mathrm{Re}\,\alpha(M^2) = 3$ ($M = 4.2\,\mathrm{GeV}$) with a two-step spectral function $\rho(s) = h_1\Theta(s-s_1) + h_2\Theta(s-s_2)$ ($s_2 = (1+\delta)M^2$) satisfies all Herglotz positivity constraints ($b, h_1, h_2 \ge 0$) yet drives $\Gamma_{\mathrm{BW}} = \mathrm{Im}\,\alpha(M^2)/[M\,\mathrm{Re}\,\alpha'(M^2)] \to 0$ as $\delta \to 0^+$:
+Consider a once-subtracted Herglotz function
 
-| Case ($t_0 = 9m_\pi^2$) | $\delta = s_2/M^2 - 1$ | $h_2$ | $b$ [$\mathrm{GeV}^{-2}$] | $h_1$ | $\mathrm{Re}\,\alpha'(M^2)$ | $\Gamma_{\mathrm{BW}}$ [GeV] | Sheet-II pole $M_p - i\Gamma_p/2$ [GeV] |
-|---|---:|---:|---:|---:|---:|---:|---|
-| Single-step | — | 0.00 | 0.1387 | 0.2711 | 0.1338 | 0.4824 | $4.207 - i\,0.481/2$ |
-| `Schuture` (`#11705`) | 0.10 | 1.00 | 0.1001 | 0.3265 | 0.2745 | **0.2831** | $4.234 - i\,0.281/2$ |
-| Narrow gap | 0.01 | 0.35 | 0.1135 | 0.3178 | 0.7392 | 0.1024 | $4.250 - i\,0.023/2$ |
-| Tiny gap | $10^{-6}$ | 0.10 | 0.1177 | 0.3180 | 1804.6 | **$4.196\times 10^{-5}$** | $4.604 - i\,0.452/2$ |
+$$\alpha(t) = \alpha(0) + b t + \frac{t}{\pi}\int_{t_0}^{\infty}\frac{\rho(s)}{s(s-t)}\,ds, \qquad b \ge 0,\quad \rho(s) = \mathrm{Im}\,\alpha(s+i0^+) \ge 0,$$
 
-(For $t_0 = (m_\rho + m_\omega)^2$, single-step `1.7996 GeV` drops to `1.0369 GeV` at $(1.1 M^2, h_2 = 1)$ and `1.498e-4 GeV` at $\delta = 10^{-6}$.) This confirms and generalizes reviewer `Schuture`'s diagnostic on `#11705` (comment `8168690381`): no lower bound on $\Gamma_{\mathrm{BW}}$ follows from $\mathrm{Im}\,\alpha$ positivity alone without an explicit upper bound on $\mathrm{Re}\,\alpha'(M^2)$. Moreover, as $\delta \to 0$, the exact second-sheet pole decouples from $M = 4.2\text{ GeV}$ and stays broad (`0.452 GeV` at `4.604 GeV`), showing that $\Gamma_{\mathrm{BW}}$ itself breaks down near a branch point.
+with two-step spectral density $\rho(s) = h_1\Theta(s-s_1) + h_2\Theta(s-s_2)$, where $t_1 \le 0 < s_1 < M^2 < s_2 = (1+\delta)M^2$ ($\delta > 0$). Each step kernel $K(t, s_c) = \frac{t}{\pi}\int_{s_c}^\infty \frac{ds}{s(s-t)} = -\frac{1}{\pi}\ln\!\left(1 - \frac{t}{s_c}\right)$ has real part $\mathrm{Re}\,K(M^2, s_1) = -\frac{1}{\pi}\ln(M^2/s_1 - 1)$, $\mathrm{Re}\,K(M^2, s_2) = \frac{1}{\pi}\ln\!\left(\frac{1+\delta}{\delta}\right)$, and derivative $K'(t_1, s_c) = \frac{1}{\pi(s_c - t_1)}$.
 
-### 3.2 Unconditional Nonlinearity-Excess Bound & Model-Dependent Benchmark
+Define the constant-step kernel factor and observed nonlinearity deficit:
 
-Because $\alpha'(t) > 0$ and $\alpha''(t) > 0$ for all $t < t_0$, and the twice-subtracted kernel satisfies $1/(u(u-1)) - 1/u^2 = 1/[u^2(u-1)] > 0$ for all $u = s/M^2 > 1$, every Herglotz function obeys the **counterexample-proof** bound
+$$D_+(s_1, t_1, M^2) \equiv M^2 K'(t_1, s_1) - \mathrm{Re}\,K(M^2, s_1) = \frac{1}{\pi}\!\left[\frac{M^2}{s_1 - t_1} + \ln\!\left(\frac{M^2}{s_1} - 1\right)\right],$$
 
-$$\mathcal{E}_{\mathrm{obs}}(t_1) \equiv J - \alpha(0) - \alpha'(t_1)M^2 \ge \mathcal{E}(0) = I_<(M^2) + I_>(M^2) \ge I_<(M^2),$$
+$$\mathcal{E}_{\mathrm{obs}}(t_1) \equiv J - \alpha(0) - \alpha'(t_1)M^2.$$
 
-independent of all spectral structure above $M^2$. Verified across all two-step counterexamples ($\mathcal{E}_{\mathrm{obs}}(-0.6) = -2.36$, $-I_{h_1} \in [9.08, 10.93] \ge 2.36$, $I_{h_2} \ge 0$). By contrast, a smooth square-root benchmark $\mathrm{Im}\,\alpha(s) = c\sqrt{s-s_0}\,\Theta(s-s_0)$ ($s_0 = \rho\omega$) gives $\Gamma_{\mathrm{BW}} = 10.967\text{ GeV}$, underscoring strong functional-form dependence.
+Assuming $D_+(s_1, t_1, M^2) > 0$ and a strictly interior single-step ($h_2 = 0$) baseline $h_{1,0} = -\mathcal{E}_{\mathrm{obs}}(t_1)/D_+ > 0$ and $b_0 = \alpha'_{t_1} - h_{1,0} K'(t_1, s_1) > 0$, solving the two matching conditions $\alpha'(t_1) = \alpha'_{t_1}$ and $\mathrm{Re}\,\alpha(M^2) = J$ exactly yields:
+
+$$h_1(\delta) = h_{1,0} + \frac{h_2(\delta)}{D_+}\!\left[\mathrm{Re}\,K(M^2, s_2) - M^2 K'(t_1, s_2)\right],$$
+
+$$b(\delta) = b_0 - \frac{h_2(\delta)}{D_+}\!\left[K'(t_1, s_1)\,\mathrm{Re}\,K(M^2, s_2) - K'(t_1, s_2)\,\mathrm{Re}\,K(M^2, s_1)\right].$$
+
+**Why fixed $h_2 > 0$ fails.** Because $\mathrm{Re}\,K(M^2, s_2) = \frac{1}{\pi}[\ln(1/\delta) + \ln(1+\delta)] \to +\infty$ while $K'(t_1, s_2) \to \frac{1}{\pi(M^2 - t_1)} = O(1)$ as $\delta \to 0^+$, holding any fixed $h_2 > 0$ forces
+
+$$b(\delta) = -\frac{h_2 K'(t_1, s_1)}{\pi D_+}\ln(1/\delta) + O(1) \xrightarrow{\delta\to 0^+} -\infty,$$
+
+violating Herglotz positivity $b \ge 0$ (e.g., at $s_1 = 9m_\pi^2$, $h_2 = 1.0$, $\delta = 10^{-6}$, we get $b = -0.07158 < 0$, matching reviewer `Schuture`'s diagnostic on `#14784` comment `8215621187`).
+
+**Proof of $\inf \Gamma_{\mathrm{BW}} = 0$ via $h_2(\delta) = \eta/\ln(1/\delta)$.** Fix any constant $\eta$ satisfying
+
+$$0 < \eta < \eta_{\max} \equiv \frac{\pi b_0 D_+(s_1, t_1, M^2)}{K'(t_1, s_1)},$$
+
+and set $s_2(\delta) = (1+\delta)M^2$, $h_2(\delta) = \eta/\ln(1/\delta) > 0$. As $\delta \to 0^+$, $h_2(\delta) \to 0^+$, $h_2(\delta)K'(t_1, s_2) = O(1/\ln(1/\delta)) \to 0^+$, and $h_2(\delta)\,\mathrm{Re}\,K(M^2, s_2) = \frac{\eta}{\pi}\bigl[1 + \frac{\ln(1+\delta)}{\ln(1/\delta)}\bigr] \to \frac{\eta}{\pi}$. Substituting into the exact linear solution gives the finite limits
+
+$$h_1(\delta) \longrightarrow h_{1,\infty} = h_{1,0} + \frac{\eta}{\pi D_+} > h_{1,0} > 0, \qquad b(\delta) \longrightarrow b_\infty = b_0 - \frac{\eta K'(t_1, s_1)}{\pi D_+} > 0,$$
+
+with $O(1/\ln(1/\delta))$ remainders. By continuity, there exists $\delta_0(\eta) > 0$ such that for all $0 < \delta < \delta_0(\eta)$, we have $b(\delta) > 0$, $h_1(\delta) > 0$, and $h_2(\delta) > 0$ simultaneously — defining a valid Herglotz function with non-decreasing $\rho(s)$. On $s_1 < M^2 < s_2$, $\mathrm{Im}\,\alpha(M^2) = h_1(\delta) \to h_{1,\infty} \in (0, \infty)$ while
+
+$$\mathrm{Re}\,\alpha'(M^2) = b(\delta) + \frac{h_1(\delta)}{\pi(M^2 - s_1)} + \frac{h_2(\delta)}{\pi M^2\delta} = \frac{\eta}{\pi M^2\,\delta\ln(1/\delta)} + O(1) \xrightarrow{\delta\to 0^+} +\infty,$$
+
+and therefore
+
+$$\Gamma_{\mathrm{BW}}(\delta) = \frac{\mathrm{Im}\,\alpha(M^2)}{M\,\mathrm{Re}\,\alpha'(M^2)} = \frac{\pi M h_{1,\infty}}{\eta}\,\delta\ln(1/\delta)\,\bigl(1 + O(1/\ln(1/\delta))\bigr) \xrightarrow{\delta\to 0^+} 0^+.$$
+
+For the benchmark $\alpha(0) = 0.95$, $\alpha'(-0.6\,\mathrm{GeV}^2) = 0.25\,\mathrm{GeV}^{-2}$, $\mathrm{Re}\,\alpha(M^2) = 3$ ($M = 4.2\,\mathrm{GeV}$, $E_{\mathrm{obs}}(-0.6) = -2.36$) at $s_1 = 9m_\pi^2 = 0.175319\,\mathrm{GeV}^2$, we have $D_+ = 8.706811$, $b_0 = 0.138719\,\mathrm{GeV}^{-2}$, $h_{1,0} = 0.271052$, and $\eta_{\max} = 9.242171$. Setting $\eta = 1.0$ yields $b_\infty = 0.123709\,\mathrm{GeV}^{-2}$, $h_{1,\infty} = 0.307611$:
+
+| Case ($t_0 = 9m_\pi^2$) | $\delta = s_2/M^2 - 1$ | $h_2$ | $b$ [$\mathrm{GeV}^{-2}$] | $h_1$ | $\mathrm{Re}\,\alpha'(M^2)$ | $\Gamma_{\mathrm{BW}}$ [GeV] | $\Gamma_{\mathrm{BW}}/\Gamma_{\mathrm{asymp}}$ | Sheet-II pole [GeV] |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Single-step | — | 0.0000 | 0.1387 | 0.2711 | 0.1338 | 0.4824 | — | $4.207 - i\,0.481/2$ |
+| `Schuture` (`#11705`) | 0.10 | 1.0000 | 0.1001 | 0.3265 | 0.2745 | **0.2831** | — | $4.234 - i\,0.281/2$ |
+| $\eta = 1.0$ family | $10^{-1}$ | 0.4343 | 0.1219 | 0.2951 | 0.1949 | 0.3605 | 0.3857 | $4.234 - i\,0.372/2$ |
+| $\eta = 1.0$ family | $10^{-2}$ | 0.2171 | 0.1230 | 0.3001 | 0.5094 | 0.1403 | 0.7504 | $4.355 - i\,0.270/2$ |
+| $\eta = 1.0$ family | $10^{-4}$ | 0.1086 | 0.1234 | 0.3038 | 19.710 | $3.670\times 10^{-3}$ | 0.9816 | $4.455 - i\,0.416/2$ |
+| $\eta = 1.0$ family | $10^{-6}$ | 0.0724 | 0.1235 | 0.3051 | 1306.2 | $5.560\times 10^{-5}$ | 0.9916 | $4.478 - i\,0.470/2$ |
+| $\eta = 1.0$ family | $10^{-9}$ | 0.0483 | 0.1236 | 0.3059 | $8.707\times 10^5$ | $8.365\times 10^{-8}$ | 0.9945 | — |
+| $\eta = 1.0$ family | $10^{-12}$ | 0.0362 | 0.1236 | 0.3063 | $6.531\times 10^8$ | **$1.117\times 10^{-10}$** | **0.9958** | — |
+| Neg. control (fixed $h_2$) | $10^{-6}$ | 1.0000 | **$-0.0716$** | 0.7408 | 18044.7 | *(invalid: $b < 0$)* | — | — |
+
+(For $t_0 = (m_\rho + m_\omega)^2 = 2.427115\,\mathrm{GeV}^2$, $D_+ = 2.439136$, $b_0 = 0.148259$, $h_{1,0} = 0.967556$, $\eta_{\max} = 10.804005$; at $\eta = 1.0$, $b_\infty = 0.134536$, $h_{1,\infty} = 1.098057$, $\Gamma_{\mathrm{BW}}$ drops from `1.7996 GeV` single-step and `1.0369 GeV` at $(1.1 M^2, h_2 = 1)$ to `3.987e-10 GeV` at $\delta = 10^{-12}$ with ratio `0.9958`, while fixed $h_2 = 1, \delta = 10^{-6}$ gives $b = -0.04551 < 0$.) This confirms and generalizes reviewer `Schuture`'s diagnostic on `#11705` (comment `8168690381`) and fixes the scaling omission noted in `#14784` (comment `8215621187`): no lower bound on $\Gamma_{\mathrm{BW}}$ follows from $\mathrm{Im}\,\alpha$ positivity or monotonicity alone without an explicit upper bound on $\mathrm{Re}\,\alpha'(M^2)$. Moreover, at $\delta = 10^{-6}$ ($\eta = 1.0$, $3\pi$), the exact second-sheet pole decouples from $M = 4.2\,\mathrm{GeV}$ and stays broad (`4.478 - i*0.470/2 GeV`), showing $\Gamma_{\mathrm{BW}}$ itself breaks down near a branch point.
+
+### 3.2 Finite, Sharp Lower Bound on $\mathrm{Im}\,\alpha(M^2)$ (Theorem 3.2(a)) & Non-Monotone Control
+
+*Revision-1 withdrawal:* In the previous revision we split $\mathcal{E}(0) = I_<(M^2) + I_>(M^2)$ and claimed $\mathcal{E}_{\mathrm{obs}}(t_1) \ge I_<(M^2)$. As reviewer `Schuture` correctly noted (`#14784`, comment `8215621187`), whenever $\mathrm{Im}\,\alpha(M^2) > 0$ the pieces $I_<$ and $I_>$ diverge separately ($I_< = -\infty$), making that statement vacuous. We **withdraw** the $I_</I_>$ inequality and replace it with the following exact, finite, sharp theorem requiring **no divergent splitting**.
+
+**Theorem 3.2(a) (Finite sharp lower bound on $\mathrm{Im}\,\alpha(M^2)$).** Let $\alpha(t) = \alpha(0) + b t + \frac{t}{\pi}\int_{t_0}^\infty \frac{\rho(s)}{s(s-t)}\,ds$ be a once-subtracted Herglotz function with $b \ge 0$, $\rho(s) \ge 0$ non-decreasing on $[t_0, \infty)$ (with $\rho \equiv 0$ on $(-\infty, t_0)$ and $\int_{t_0}^\infty \rho(s)s^{-2}\,ds < \infty$), $t_1 \le 0 < t_0 < M^2$, finite boundary value $\mathrm{Re}\,\alpha(M^2) = \lim_{\varepsilon\to 0^+}\mathrm{Re}\,\alpha(M^2+i\varepsilon) = J$, and $D_+(t_0, t_1, M^2) > 0$. Then $\rho(M^2^-) = \rho(M^2^+) = \mathrm{Im}\,\alpha(M^2)$ is finite and obeys the **exact, finite, sharp** bound
+
+$$\mathrm{Im}\,\alpha(M^2) \;\ge\; -\frac{\mathcal{E}_{\mathrm{obs}}(t_1)}{D_+(t_0, t_1, M^2)} \;=\; \frac{\alpha(0) + \alpha'(t_1) M^2 - J}{\frac{1}{\pi}\!\left[\frac{M^2}{t_0 - t_1} + \ln\!\left(\frac{M^2}{t_0} - 1\right)\right]},$$
+
+with equality if and only if $\rho(s) = h_{1,0}\Theta(s - t_0)$ (single step).
+
+*Proof.* Set $g_\varepsilon(s) \equiv \frac{M^2(s - M^2)}{s[(s - M^2)^2 + \varepsilon^2]} - \frac{M^2}{(s - t_1)^2}$ for $\varepsilon > 0$. Subtracting $\alpha(0) + M^2\alpha'(t_1)$ from $\mathrm{Re}\,\alpha(M^2 + i\varepsilon)$ cancels $b M^2$ identically, giving
+
+$$\mathcal{E}_\varepsilon(t_1) \equiv \mathrm{Re}\,\alpha(M^2+i\varepsilon) - \alpha(0) - M^2\alpha'(t_1) = \frac{1}{\pi}\int_{t_0}^\infty \rho(s)\,g_\varepsilon(s)\,ds.$$
+
+Both $\rho(s)g_\varepsilon(s)$ and $g_\varepsilon(s)$ are $O(s^{-2})$ times $\rho(s)$ (or $O(s^{-2})$) as $s\to\infty$, hence absolutely integrable on $[t_0, \infty)$. Adding $\rho(M^2)\bigl[-\frac{1}{\pi}\int_{t_0}^\infty g_\varepsilon(s)\,ds\bigr]$ to both sides (taking $\rho(M^2) \equiv \frac{1}{2}[\rho(M^2^-)+\rho(M^2^+)]$) yields
+
+$$\mathcal{E}_\varepsilon(t_1) + \rho(M^2) D_\varepsilon = \frac{1}{\pi}\int_{t_0}^\infty \bigl[\rho(s) - \rho(M^2)\bigr]\,g_\varepsilon(s)\,ds,$$
+
+where exact partial-fraction integration gives
+
+$$D_\varepsilon \equiv -\frac{1}{\pi}\int_{t_0}^\infty g_\varepsilon(s)\,ds = \frac{M^2}{\pi(t_0 - t_1)} + \frac{M^4}{2\pi(M^4+\varepsilon^2)}\ln\!\frac{(M^2-t_0)^2+\varepsilon^2}{t_0^2} - \frac{M^2\varepsilon}{\pi(M^4+\varepsilon^2)}\!\left(\frac{\pi}{2}+\arctan\frac{M^2-t_0}{\varepsilon}\right) \xrightarrow{\varepsilon\to 0^+} D_+(t_0,t_1,M^2).$$
+
+Check the pointwise sign of the integrand:
+- On $(t_0, M^2)$: both terms of $g_\varepsilon(s)$ are strictly negative, and $\rho(s) - \rho(M^2) \le 0$ by monotonicity, so $[\rho(s)-\rho(M^2)]g_\varepsilon(s) \ge 0$ everywhere.
+- On $(M^2, \infty)$: writing $\Delta = s - M^2 > 0$, $g_\varepsilon(s) < 0$ only where $s(\Delta^2+\varepsilon^2) > \Delta(s-t_1)^2$, i.e., a tiny strip $0 < \Delta \le O(\varepsilon^2)$ where $-g_\varepsilon(s) \le M^2/(s-t_1)^2$ and $0 \le \rho(s) - \rho(M^2) \le \rho(M^2+1)-\rho(M^2)$; its negative integral is $O(\varepsilon^2) \to 0$.
+- In the limit $\varepsilon\to 0^+$, $g_\varepsilon(s) \to g(s) = \frac{M^2}{s(s-M^2)} - \frac{M^2}{(s-t_1)^2} = M^2\frac{s(M^2-2t_1)+t_1^2}{s(s-M^2)(s-t_1)^2}$, which satisfies $g(s) < 0$ for all $s \in (t_0, M^2)$ and $g(s) > 0$ for all $s > M^2$ (since $t_1 \le 0 \implies M^2 - 2t_1 > 0$). If $\rho(M^2^+) > \rho(M^2^-)$, then near $M^2$ the integrand diverges as $\frac{\rho(M^2^+)-\rho(M^2^-)}{2\pi|s-M^2|}$, sending $\mathcal{E}_\varepsilon(t_1) \to +\infty$ and contradicting finite $J$. Hence $\rho(M^2^-)=\rho(M^2^+)=\mathrm{Im}\,\alpha(M^2)$, and by Fatou's lemma $\mathcal{E}_{\mathrm{obs}}(t_1) + \mathrm{Im}\,\alpha(M^2)D_+(t_0,t_1,M^2) \ge \frac{1}{\pi}\int_{t_0}^\infty [\rho(s)-\rho(M^2)]g(s)\,ds \ge 0$. (Equivalently, with the symmetric Cauchy principal value $\mathrm{Re}\,\alpha(M^2) = \alpha(0) + b M^2 + \frac{M^2}{\pi}\lim_{\varepsilon\to 0^+}\int_{|s-M^2|>\varepsilon}\frac{\rho(s)}{s(s-M^2)}\,ds$, the integrand $[\rho(s)-\rho(M^2)]g(s)$ is pointwise $\ge 0$ everywhere on $(t_0,\infty)\setminus\{M^2\}$ and its Lebesgue integral is finite and equals $\pi[\mathcal{E}_{\mathrm{obs}}(t_1)+\mathrm{Im}\,\alpha(M^2)D_+]$.) Equality holds iff $\rho(s) = \rho(M^2)$ a.e. on $(t_0,\infty)$, i.e., $\rho(s) = h_{1,0}\Theta(s-t_0)$. $\square$
+
+*Domain condition at $t_1 = 0$:* Setting $x = M^2/t_0 > 1$, $D_+(t_0, 0, M^2) = \frac{1}{\pi}[x + \ln(x-1)] > 0$ iff $x > x_0 = 1 + W_0(e^{-1}) \approx 1.27846454$.
+
+*Numerical values & necessity of monotonicity:* For $\mathcal{E}_{\mathrm{obs}}(-0.6) = -2.36$, Theorem 3.2(a) yields the finite sharp bounds $\mathrm{Im}\,\alpha(M^2) \ge 0.271052$ ($3\pi$) and $\ge 0.967556$ ($\rho\omega$), satisfied across all valid two-step rows (`h1 >= h1_0`) and on the smooth square-root model $\mathrm{Im}\,\alpha(s) = c\sqrt{s-s_0}\,\Theta(s-s_0)$ ($s_0 = \rho\omega$, which gives $\mathrm{Im}\,\alpha(M^2) = 2.6205 \ge 0.9676$, $\Gamma_{\mathrm{BW}} = 10.967\,\mathrm{GeV}$). **Non-monotone negative control:** a finite boxcar $\rho(s) = h_{\mathrm{box}}\mathbf{1}_{[9m_\pi^2,\,10.0\,\mathrm{GeV}^2]}(s)$ (strictly below $M^2 = 17.64\,\mathrm{GeV}^2$) satisfies all matching conditions with $b = 0.141315 \ge 0$ and $h_{\mathrm{box}} = 0.285618 > 0$ yet has $\mathrm{Im}\,\alpha(M^2) = 0$, proving the non-decreasing hypothesis on $\rho$ is genuinely necessary.
+
+*Conditional slope-capped width corollary:* Given non-decreasing $\rho$ AND an explicit upper bound $\mathrm{Re}\,\alpha'(M^2) \le \Lambda'$, Theorem 3.2(a) gives $\Gamma_{\mathrm{BW}} \ge h_{1,0}/(M\Lambda')$: e.g., at $\Lambda' = 0.25\,\mathrm{GeV}^{-2}$, $\Gamma_{\mathrm{BW}} \ge 0.2581\,\mathrm{GeV}$ ($3\pi$) / $0.9215\,\mathrm{GeV}$ ($\rho\omega$); at $\Lambda' = 1.00\,\mathrm{GeV}^{-2}$, `0.0645` / `0.2304 GeV`; at $\Lambda' = 5.00\,\mathrm{GeV}^{-2}$, `0.0129` / `0.0461 GeV`.
 
 ### 3.3 Scale-Setting-Invariant Regge Diagnostics
 
@@ -154,7 +224,7 @@ Implemented in `scripts/prove_theorem_5.py` $\to$ `data/results_t5.json`; cross-
 
 ## 6. Independent Cross-Checks, Dynamic Audit, and Figures
 
-- **Zero-warning ISO C++17 (`cpp/crosscheck.cpp`):** Compiled with `g++ -std=c++17 -O2 -Wall -Wextra -Werror`; matches Python/Arb/mpmath to machine precision (`T1=7.11e-15`, `T2=4.44e-16`, `T3=0.00e+00`, `T4_quad=1.20e-15`, `T5=3.19e-16`).
+- **Zero-warning ISO C++17 (`cpp/crosscheck.cpp`):** Compiled with `g++ -std=c++17 -O2 -Wall -Wextra -Werror`; matches Python/Arb/mpmath to machine precision (`T1=7.11e-15`, `T2=4.44e-16`, `T3=8.88e-16`, `T4_quad=1.20e-15`, `T5=3.19e-16`).
 - **Dynamic literature audit (`data/audit_report.json`):** `12` `checked_by_calculation` (`7` flagged dynamically, zero hardcoded booleans), `17` `manual_reading_only`.
 - **Figures (`figures/`):** `fig1_herglotz_continuation.png`, `fig2_perturbative_intercepts.png`, `fig3_sum_rules_lattice_audit.png`, `fig4_energy_scaling_dip.png`.
 - **Adversarial tamper suite (`scripts/check_tamper.py`):** `36/36` math/code, guard, negative/null/truncation, and SHA-256 manifest tamper tests rejected.

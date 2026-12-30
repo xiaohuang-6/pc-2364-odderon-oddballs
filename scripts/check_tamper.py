@@ -106,22 +106,36 @@ def run_tests() -> list[tuple[str, bool, str]]:
         and t2["petrov_c_parity_theorem"]["laurent_pole_coeff_at_t0"] == "-2",
         "Detect Petrov 2508.10072 Eq. (12) 1/alpha' dimensional typo")
 
-    # --- T3 Herglotz no-go & excess controls (tests 17-22) ---
-    ce3 = t3["part_A_nogo_counterexamples"]["threshold_3pi"]
-    cerw = t3["part_A_nogo_counterexamples"]["threshold_rhow"]
-    rec("TMP-17", all(r["herglotz_valid"] for r in ce3 + cerw),
-        "All two-step Herglotz counterexamples satisfy b>=0, h1>=0, h2>=0")
-    rec("TMP-18", float(ce3[1]["Gamma_BW_GeV"]) < 0.48
-        and float(ce3[1]["Gamma_BW_GeV"]) < float(ce3[0]["Gamma_BW_GeV"]),
-        "Counterexample breaks naive #11705 0.48 GeV 3pi 'lower bound'")
-    rec("TMP-19", float(cerw[1]["Gamma_BW_GeV"]) < 1.80
-        and float(cerw[1]["Gamma_BW_GeV"]) < float(cerw[0]["Gamma_BW_GeV"]),
-        "Counterexample breaks naive #11705 1.80 GeV rho-omega 'lower bound'")
-    rec("TMP-20", float(ce3[-1]["Gamma_BW_GeV"]) < 1e-4,
-        "Asymptotic collapse Gamma_BW < 1e-4 GeV confirms inf = 0")
-    exc = t3["part_B_unconditional_excess_and_conditional_models"]["excess_checks_3pi"]
-    rec("TMP-21", all(r["bound_holds"] for r in exc) and all(float(r["I_h2_above_M2"]) >= 0 for r in exc),
-        "Unconditional excess bound holds across ALL counterexamples including delta->0")
+    # --- T3 Herglotz no-go (eta family + fixed-h2 negative control) & finite Im alpha bound (tests 17-22) ---
+    f3 = t3["part_A_nogo_counterexamples"]["family_3pi"]
+    frw = t3["part_A_nogo_counterexamples"]["family_rhow"]
+    rec("TMP-17", all(r["herglotz_valid"] for r in f3["eta_family_rows"] + frw["eta_family_rows"])
+        and f3["schuture_1p1_h2_1"]["herglotz_valid"] and frw["schuture_1p1_h2_1"]["herglotz_valid"]
+        and float(f3["b_inf_GeV_m2"]) > 0 and float(frw["b_inf_GeV_m2"]) > 0,
+        "All eta=1.0 vanishing-height Herglotz rows satisfy b>0, h1>0, h2>0 with b_inf>0")
+    rec("TMP-18", float(f3["schuture_1p1_h2_1"]["Gamma_BW_GeV"]) < 0.48
+        and float(f3["schuture_1p1_h2_1"]["Gamma_BW_GeV"]) < float(f3["single_step_baseline"]["Gamma_BW_GeV"])
+        and float(f3["fixed_h2_1_delta_1e-6_neg_control"]["b_GeV_m2"]) < 0
+        and f3["fixed_h2_1_delta_1e-6_neg_control"]["herglotz_valid"] is False,
+        "Schuture 1.1 M^2 breaks 0.48 GeV bound AND fixed h2=1, delta=1e-6 negative control forces b<0")
+    rec("TMP-19", float(frw["schuture_1p1_h2_1"]["Gamma_BW_GeV"]) < 1.80
+        and float(frw["schuture_1p1_h2_1"]["Gamma_BW_GeV"]) < float(frw["single_step_baseline"]["Gamma_BW_GeV"])
+        and float(frw["fixed_h2_1_delta_1e-6_neg_control"]["b_GeV_m2"]) < 0
+        and frw["fixed_h2_1_delta_1e-6_neg_control"]["herglotz_valid"] is False,
+        "Schuture 1.1 M^2 breaks 1.80 GeV rho-omega bound AND fixed h2=1, delta=1e-6 forces b<0")
+    rec("TMP-20", float(f3["eta_family_rows"][-1]["Gamma_BW_GeV"]) < 1e-9
+        and float(frw["eta_family_rows"][-1]["Gamma_BW_GeV"]) < 1e-9
+        and float(f3["eta_family_rows"][-1]["Gamma_BW_GeV"]) < float(f3["eta_family_rows"][-2]["Gamma_BW_GeV"])
+        and abs(float(f3["eta_family_rows"][-1]["ratio_Gamma_over_asymp"]) - 1.0) < 0.05
+        and abs(float(frw["eta_family_rows"][-1]["ratio_Gamma_over_asymp"]) - 1.0) < 0.05,
+        "eta=1.0 family at delta=1e-12 gives Gamma_BW < 1e-9 GeV and matches asymptotic law within 5%")
+    nmc = t3["part_B_finite_Im_alpha_bound_and_models"]["nonmonotone_negative_control"]
+    rec("TMP-21", all(r["finite_bound_holds"] for r in f3["eta_family_rows"] + frw["eta_family_rows"])
+        and f3["single_step_baseline"]["finite_bound_holds"]
+        and frw["single_step_baseline"]["finite_bound_holds"]
+        and t3["part_B_finite_Im_alpha_bound_and_models"]["sqrt_threshold_model_dependent"]["finite_bound_holds"]
+        and nmc["herglotz_valid"] and nmc["shows_monotonicity_necessary"] is True,
+        "Finite Theorem 3.2(a) Im alpha(M^2) bound holds on all non-decreasing cases; boxcar shows monotonicity necessary")
     # Reject 1-- and 3-- on same linear trajectory with alpha_0 >= 0 across all lattice spectra
     lat_r31 = [r for r in t3["part_C_scale_invariant_regge_diagnostics"]["spectra_diagnostics"]
                if r.get("R_31_scale_invariant") is not None]
@@ -168,7 +182,10 @@ def run_tests() -> list[tuple[str, bool, str]]:
         and cpp["T2_max_err"] < 1e-10
         and cpp["T3_max_err"] < 1e-12
         and cpp["T5_max_rel_err"] < 1e-10
-        and abs(cpp["T3_schuture_1p1_h2_1_Gamma_BW_GeV"] - float(ce3[1]["Gamma_BW_GeV"])) < 1e-10
+        and abs(cpp["T3_schuture_1p1_h2_1_Gamma_BW_GeV"] - float(f3["schuture_1p1_h2_1"]["Gamma_BW_GeV"])) < 1e-10
+        and abs(cpp["T3_fixed_h2_1_delta1e6_b_neg_GeV_m2"] - float(f3["fixed_h2_1_delta_1e-6_neg_control"]["b_GeV_m2"])) < 1e-10
+        and abs(cpp["T3_h1_min_3pi_sharp"] - float(f3["h1_0_sharp_min"])) < 1e-10
+        and abs(cpp["T3_h1_min_rhow_sharp"] - float(frw["h1_0_sharp_min"])) < 1e-10
         and abs(cpp["T4_SetI_1pm_M_deriv_GeV"] - float(t4["rows"][0]["recomp_M_deriv_running_as_GeV"])) < 1e-5
         and abs(cpp["T4_SetII_3mm_M_deriv_GeV"] - float(t4["rows"][11]["recomp_M_deriv_running_as_GeV"])) < 1e-5,
         "Zero-warning ISO C++17 matches Python/Arb/mpmath across T1-T5")

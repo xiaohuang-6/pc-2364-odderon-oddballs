@@ -1,8 +1,12 @@
 {
   "T1_max_err": 7.105427357601e-15,
   "T2_max_err": 4.44089209850063e-16,
-  "T3_max_err": 0,
+  "T3_max_err": 8.88178419700125e-16,
   "T3_schuture_1p1_h2_1_Gamma_BW_GeV": 0.283129603521677,
+  "T3_eta1_delta1e9_b_GeV_m2": 0.123567633936302,
+  "T3_fixed_h2_1_delta1e6_b_neg_GeV_m2": -0.0715782973286378,
+  "T3_h1_min_3pi_sharp": 0.271052177727772,
+  "T3_h1_min_rhow_sharp": 0.967555848542639,
   "T4_SetI_1pm_M_eq21_GeV": 3.32577586125363,
   "T4_SetII_3mm_M_eq21_GeV": 6.07291962424441,
   "T4_SetI_1pm_M_deriv_GeV": 2.86467829158121,

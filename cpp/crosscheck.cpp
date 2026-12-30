@@ -186,7 +186,11 @@ double step_re_d(double t, double sc) {
     return 1.0 / (kPi * (sc - t));
 }
 
-double check_t3(double& out_schut_gamma) {
+double D_plus_cpp(double t0, double t1, double M2) {
+    return (M2 / (t0 - t1) + std::log(M2 / t0 - 1.0)) / kPi;
+}
+
+double check_t3(double& out_schut_gamma, double& out_eta_b_1e9, double& out_neg_b, double& out_h1_min_3pi, double& out_h1_min_rhow) {
     const double alpha0 = 0.95;
     const double t1 = -0.6;
     const double ap_t1 = 0.25;
@@ -195,29 +199,53 @@ double check_t3(double& out_schut_gamma) {
     const double J = 3.0;
     const double m_pi = 0.13957039;
     const double s1 = 9.0 * m_pi * m_pi;
-    const double s2 = 1.1 * M2;
-    const double h2 = 1.0;
+    const double s1_rw = (0.77526 + 0.78266) * (0.77526 + 0.78266);
 
-    double a11 = 1.0, a12 = step_re_d(t1, s1);
-    double a21 = M2, a22 = step_re(M2, s1);
-    double r1 = ap_t1 - h2 * step_re_d(t1, s2);
-    double r2 = J - alpha0 - h2 * step_re(M2, s2);
-    double det = a11 * a22 - a12 * a21;
-    double b = (r1 * a22 - a12 * r2) / det;
-    double h1 = (a11 * r2 - r1 * a21) / det;
-    double re_ap_M2 = b + h1 * step_re_d(M2, s1) + h2 * step_re_d(M2, s2);
-    out_schut_gamma = h1 / (M * re_ap_M2);
+    auto solve2 = [&](double s_lo, double delta, double h2, double& b, double& h1, double& gam) {
+        double s2 = (1.0 + delta) * M2;
+        double a11 = 1.0, a12 = step_re_d(t1, s_lo);
+        double a21 = M2, a22 = step_re(M2, s_lo);
+        double r1 = ap_t1 - h2 * step_re_d(t1, s2);
+        double r2 = J - alpha0 - h2 * step_re(M2, s2);
+        double det = a11 * a22 - a12 * a21;
+        b = (r1 * a22 - a12 * r2) / det;
+        h1 = (a11 * r2 - r1 * a21) / det;
+        double re_ap_M2 = b + h1 * step_re_d(M2, s_lo) + h2 * step_re_d(M2, s2);
+        gam = h1 / (M * re_ap_M2);
+        double e1 = std::abs(b + h1 * step_re_d(t1, s_lo) + h2 * step_re_d(t1, s2) - ap_t1);
+        double e2 = std::abs(alpha0 + b * M2 + h1 * step_re(M2, s_lo) + h2 * step_re(M2, s2) - J);
+        return std::max(e1, e2);
+    };
 
-    double err1 = std::abs(b + h1 * step_re_d(t1, s1) + h2 * step_re_d(t1, s2) - ap_t1);
-    double err2 = std::abs(alpha0 + b * M2 + h1 * step_re(M2, s1) + h2 * step_re(M2, s2) - J);
-    // Check excess identity
-    double ap0 = b + h1 * step_re_d(0.0, s1) + h2 * step_re_d(0.0, s2);
-    double E0 = J - alpha0 - ap0 * M2;
-    double Ih1 = h1 * (step_re(M2, s1) - step_re_d(0.0, s1) * M2);
-    double Ih2 = h2 * (step_re(M2, s2) - step_re_d(0.0, s2) * M2);
-    double err3 = std::abs((Ih1 + Ih2) - E0);
-    if (b < 0.0 || h1 < 0.0 || Ih2 < 0.0) return 1.0;
-    return std::max({err1, err2, err3});
+    // 1) Schuture fixed point (s2 = 1.1 M^2, h2 = 1.0)
+    double b_s = 0.0, h1_s = 0.0;
+    double err = solve2(s1, 0.1, 1.0, b_s, h1_s, out_schut_gamma);
+    if (b_s < 0.0 || h1_s < 0.0) return 1.0;
+
+    // 2) Valid eta = 1.0 vanishing-height family at delta = 1e-9
+    double h1_e = 0.0, gam_e = 0.0;
+    const double delta_e = 1e-9;
+    const double h2_e = 1.0 / std::log(1.0 / delta_e);
+    err = std::max(err, solve2(s1, delta_e, h2_e, out_eta_b_1e9, h1_e, gam_e));
+    if (out_eta_b_1e9 <= 0.0 || h1_e <= 0.0 || gam_e >= 1e-7) return 1.0;
+
+    // 3) Negative control: fixed h2 = 1.0 at delta = 1e-6 violates b >= 0!
+    double h1_n = 0.0, gam_n = 0.0;
+    err = std::max(err, solve2(s1, 1e-6, 1.0, out_neg_b, h1_n, gam_n));
+    if (out_neg_b >= 0.0) return 1.0;
+
+    // 4) Exact finite Theorem 3.2(a) sharp bound: h1_0 = -E_obs / D_plus(s1, t1, M^2)
+    double E_obs = J - alpha0 - ap_t1 * M2;
+    out_h1_min_3pi = -E_obs / D_plus_cpp(s1, t1, M2);
+    out_h1_min_rhow = -E_obs / D_plus_cpp(s1_rw, t1, M2);
+    double b0_3pi = 0.0, h1_0_3pi = 0.0, g0_3pi = 0.0;
+    double b0_rw = 0.0, h1_0_rw = 0.0, g0_rw = 0.0;
+    err = std::max(err, solve2(s1, 0.1, 0.0, b0_3pi, h1_0_3pi, g0_3pi));
+    err = std::max(err, solve2(s1_rw, 0.1, 0.0, b0_rw, h1_0_rw, g0_rw));
+    err = std::max(err, std::abs(h1_0_3pi - out_h1_min_3pi));
+    err = std::max(err, std::abs(h1_0_rw - out_h1_min_rhow));
+    if (h1_s < out_h1_min_3pi || h1_e < out_h1_min_3pi) return 1.0;
+    return err;
 }
 
 // --- Theorem 4: Independent QCD sum rule check for 2103.17201 Table I ---
@@ -312,8 +340,8 @@ double check_t5(double& out_dsdt0, double& out_stouffer) {
 int main() {
     double e1 = check_t1();
     double e2 = check_t2();
-    double schut_gamma = 0.0;
-    double e3 = check_t3(schut_gamma);
+    double schut_gamma = 0.0, eta_b_1e9 = 0.0, neg_b = 0.0, h1_min_3pi = 0.0, h1_min_rhow = 0.0;
+    double e3 = check_t3(schut_gamma, eta_b_1e9, neg_b, h1_min_3pi, h1_min_rhow);
     double m1pm_s1 = 0.0, m3mm_s2 = 0.0, m1pm_s1_d = 0.0, m3mm_s2_d = 0.0;
     double e4_quad_rel = check_t4(m1pm_s1, m3mm_s2, m1pm_s1_d, m3mm_s2_d);
     double dsdt0 = 0.0, stouffer = 0.0;
@@ -329,6 +357,10 @@ int main() {
     out << "  \"T2_max_err\": " << e2 << ",\n";
     out << "  \"T3_max_err\": " << e3 << ",\n";
     out << "  \"T3_schuture_1p1_h2_1_Gamma_BW_GeV\": " << schut_gamma << ",\n";
+    out << "  \"T3_eta1_delta1e9_b_GeV_m2\": " << eta_b_1e9 << ",\n";
+    out << "  \"T3_fixed_h2_1_delta1e6_b_neg_GeV_m2\": " << neg_b << ",\n";
+    out << "  \"T3_h1_min_3pi_sharp\": " << h1_min_3pi << ",\n";
+    out << "  \"T3_h1_min_rhow_sharp\": " << h1_min_rhow << ",\n";
     out << "  \"T4_SetI_1pm_M_eq21_GeV\": " << m1pm_s1 << ",\n";
     out << "  \"T4_SetII_3mm_M_eq21_GeV\": " << m3mm_s2 << ",\n";
     out << "  \"T4_SetI_1pm_M_deriv_GeV\": " << m1pm_s1_d << ",\n";

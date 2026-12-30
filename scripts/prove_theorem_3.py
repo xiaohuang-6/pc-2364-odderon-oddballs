@@ -2,12 +2,16 @@
 """Theorem 3: Rigorous Herglotz (Nevanlinna-Pick) dispersion analysis of the
 spacelike-to-timelike Regge trajectory continuation.
   - Part A: Exact No-Go Theorem (inf Gamma_BW = 0 without an upper bound on Re alpha'(M^2)),
-            verified via explicit two-step counterexamples (crediting reviewer Schuture
-            on #11705) and exact second-sheet complex pole locations.
-  - Part B: Exact Unconditional Herglotz Convexity & Nonlinearity-Excess E(M^2) Lower Bound
-            (counterexample-proof across arbitrary spectral structure above M^2), plus
-            explicitly conditional slope-capped width bound and single-step model benchmark.
-  - Part C: Exact scale-setting-invariant Regge-trajectory diagnostics (R_31, R_53, R_20, R_42)
+            proved rigorously via the explicit vanishing-height family
+            h2(delta) = eta / ln(1/delta) for any fixed 0 < eta < eta_max,
+            verified across delta in [1e-1, 1e-12] (with exact asymptotic ratio -> 1),
+            plus the fixed-h2 negative control (h2=1, delta=1e-6 => b < 0) and
+            exact second-sheet complex pole locations.
+  - Part B: Exact, finite, sharp lower bound on Im alpha(M^2) for non-decreasing
+            absorptive parts (no divergent I_</I_> splitting!), plus non-monotone
+            negative control (rho(M^2)=0 with E_obs < 0) and model-dependent
+            square-root threshold benchmark.
+  - Part C: Exact scale-setting-invariant Regge-trajectory diagnostics (R_31, R_53)
             and OLS audit of hep-ph/0507205 across lattice and model spectra."""
 
 from __future__ import annotations
@@ -42,6 +46,11 @@ def step_complex_sheet1(z: mp.mpc, s_c: mp.mpf) -> mp.mpc:
     return -mp.log(1 - z / s_c) / mp.pi
 
 
+def D_plus(t0: mp.mpf, t1: mp.mpf, M2: mp.mpf) -> mp.mpf:
+    """Exact finite constant-step kernel factor (1/pi)*[M^2/(t0 - t1) + ln(M^2/t0 - 1)]."""
+    return (M2 / (t0 - t1) + mp.log(M2 / t0 - 1)) / mp.pi
+
+
 def solve_two_step(
     alpha0: mp.mpf,
     t1: mp.mpf,
@@ -51,13 +60,11 @@ def solve_two_step(
     s1: mp.mpf,
     s2: mp.mpf,
     h2: mp.mpf,
-) -> dict[str, str]:
+    find_pole: bool = True,
+) -> dict:
     """Solve alpha(t) = alpha0 + b*t + h1*K(t,s1) + h2*K(t,s2) for (b, h1) matching
     alpha'(t1) = ap_t1 and Re alpha(M^2) = J. Check Herglotz positivity b>=0, h1>=0, h2>=0."""
     M2 = M * M
-    # Linear system:
-    #   b + h1 * step_re_deriv(t1, s1) = ap_t1 - h2 * step_re_deriv(t1, s2)
-    #   b * M2 + h1 * step_re(M2, s1) = J - alpha0 - h2 * step_re(M2, s2)
     a11, a12 = mp.mpf(1), step_re_deriv(t1, s1)
     a21, a22 = M2, step_re(M2, s1)
     r1 = ap_t1 - h2 * step_re_deriv(t1, s2)
@@ -66,7 +73,6 @@ def solve_two_step(
     b = (r1 * a22 - a12 * r2) / det
     h1 = (a11 * r2 - r1 * a21) / det
 
-    # Check exact matching residuals
     res_ap = abs(b + h1 * step_re_deriv(t1, s1) + h2 * step_re_deriv(t1, s2) - ap_t1)
     res_re = abs(alpha0 + b * M2 + h1 * step_re(M2, s1) + h2 * step_re(M2, s2) - J)
     assert res_ap < mp.mpf("1e-70") and res_re < mp.mpf("1e-70")
@@ -75,33 +81,20 @@ def solve_two_step(
     im_M2 = h1  # since s1 < M2 < s2
     gamma_bw = im_M2 / (M * re_ap_M2)
 
-    # Check exact second-sheet pole: analytically continue across (s1, s2) where Im alpha = +h1:
-    # alpha^{II}(z) = alpha0 + b*z + h1 * (step_complex_sheet1(z, s1) - 2j) + h2 * step_complex_sheet1(z, s2)
-    # Note: for Im z < 0, step_complex_sheet1(z, s1) has Im in (-1, 0), matching analytic continuation from Im z > 0!
-    # Wait: verify! As z crosses (s1, s2) from upper to lower half-plane, arg(1 - z/s1) goes from -pi to +pi,
-    # so -ln(1 - z/s1)/pi = -ln|...|/pi - i*arg/pi jumps by -2i when staying on principal branch!
-    # Therefore sheet-II continuation from the upper half-plane (Im z > 0) into Im z < 0 is:
-    #   K^{II}(z, s1) = -(1/pi) * (log(1 - z/s1) - 2*pi*i) = -(1/pi)*log(1 - z/s1) + 2i?
-    # Check sign! At z = M2 + i*eps: 1 - z/s1 = -(M2/s1 - 1) - i*eps => arg = -pi => K(z) = -ln|...|/pi + i (+1).
-    # At z = M2 - i*eps: 1 - z/s1 = -(M2/s1 - 1) + i*eps => arg = +pi => principal K = -ln|...|/pi - i (+1).
-    # To match K(M2 + i*eps) continuously, add +2i to principal K when Im z < 0!
-    def alpha_II(z: mp.mpc) -> mp.mpc:
-        k1 = step_complex_sheet1(z, s1) + 2j  # continued from Im z > 0 into Im z < 0 across (s1, s2)
-        k2 = step_complex_sheet1(z, s2)       # analytic at M2 since M2 < s2!
-        return alpha0 + b * z + h1 * k1 + h2 * k2
-
-    # Check continuity across (s1, s2):
-    assert abs(alpha_II(M2 - mp.mpc(0, "1e-30")) - (alpha0 + b * M2 + h1 * (step_re(M2, s1) + 1j) + h2 * step_re(M2, s2))) < mp.mpf("1e-25")
-
     pole_found = False
     pole_M = None
     pole_G = None
-    if re_ap_M2 > 0 and b >= 0 and h1 >= 0:
+    if find_pole and re_ap_M2 > 0 and b >= 0 and h1 >= 0:
+        def alpha_II(z: mp.mpc) -> mp.mpc:
+            k1 = step_complex_sheet1(z, s1) + 2j  # continued from Im z > 0 into Im z < 0 across (s1, s2)
+            k2 = step_complex_sheet1(z, s2)       # analytic at M2 since M2 < s2
+            return alpha0 + b * z + h1 * k1 + h2 * k2
+
+        assert abs(alpha_II(M2 - mp.mpc(0, "1e-30")) - (alpha0 + b * M2 + h1 * (step_re(M2, s1) + 1j) + h2 * step_re(M2, s2))) < mp.mpf("1e-25")
         z_guess = mp.mpc(M2, -im_M2 / re_ap_M2)
         try:
             z_p = mp.findroot(lambda z: alpha_II(z) - J, z_guess, tol=mp.mpf("1e-40"), maxsteps=100)
             if mp.im(z_p) < 0 and mp.re(z_p) > s1 and abs(alpha_II(z_p) - J) < mp.mpf("1e-35"):
-                # Convert t_p = (M_p - i Gamma_p / 2)^2 = M_p^2 - Gamma_p^2/4 - i M_p Gamma_p
                 w_p = mp.sqrt(z_p)
                 pole_M = mp.re(w_p)
                 pole_G = -2 * mp.im(w_p)
@@ -111,8 +104,8 @@ def solve_two_step(
 
     return {
         "s1_GeV2": mp.nstr(s1, 10),
-        "s2_over_M2": mp.nstr(s2 / M2, 10),
-        "h2": mp.nstr(h2, 10),
+        "s2_over_M2": mp.nstr(s2 / M2, 16),
+        "h2": mp.nstr(h2, 12),
         "b_GeV_m2": mp.nstr(b, 15),
         "h1_Im_alpha_M2": mp.nstr(h1, 15),
         "Re_alphap_M2": mp.nstr(re_ap_M2, 15),
@@ -121,8 +114,110 @@ def solve_two_step(
         "pole_II_found": pole_found,
         "pole_M_GeV": mp.nstr(pole_M, 12) if pole_found and pole_M is not None else None,
         "pole_Gamma_GeV": mp.nstr(pole_G, 12) if pole_found and pole_G is not None else None,
-        "excess_E_M2": mp.nstr(J - alpha0 - (b + h1 * step_re_deriv(0, s1) + h2 * step_re_deriv(0, s2)) * M2, 12),
-        "_exact": {"b": b, "h1": h1, "h2": h2, "s2": s2},
+        "_exact": {"b": b, "h1": h1, "h2": h2, "s2": s2, "re_ap_M2": re_ap_M2, "gamma_bw": gamma_bw},
+    }
+
+
+def analyze_eta_family(
+    alpha0: mp.mpf,
+    t1: mp.mpf,
+    ap_t1: mp.mpf,
+    M: mp.mpf,
+    J: mp.mpf,
+    s1: mp.mpf,
+    eta: mp.mpf,
+    deltas: list[str],
+    threshold_label: str,
+) -> dict:
+    """Construct exact valid Herglotz family h2(delta) = eta / ln(1/delta) with rigorous
+    limits b -> b_inf > 0, h1 -> h1_inf > 0, Gamma_BW / Gamma_BW_asymp -> 1."""
+    M2 = M * M
+    # Single-step baseline (h2 = 0)
+    base = solve_two_step(alpha0, t1, ap_t1, M, J, s1, mp.mpf("1.1") * M2, mp.mpf(0), find_pole=True)
+    b0 = base["_exact"]["b"]
+    h1_0 = base["_exact"]["h1"]
+    Dp = D_plus(s1, t1, M2)
+    K1p_t1 = step_re_deriv(t1, s1)
+    assert Dp > 0 and b0 > 0 and h1_0 > 0
+
+    # Verify exact single-step formula h1_0 = -E_obs / D_plus(s1, t1, M^2)
+    E_obs = J - alpha0 - ap_t1 * M2
+    assert abs(h1_0 - (-E_obs / Dp)) < mp.mpf("1e-70")
+
+    # Exact upper limit on eta guaranteeing b_inf > 0:
+    # b(delta) -> b0 - (K1'(t1) / D_plus) * (eta / pi) > 0  <=>  eta < pi * b0 * D_plus / K1'(t1)
+    eta_max = mp.pi * b0 * Dp / K1p_t1
+    assert mp.mpf(0) < eta < eta_max
+    b_inf = b0 - (K1p_t1 / Dp) * (eta / mp.pi)
+    h1_inf = h1_0 + (eta / mp.pi) / Dp
+    assert b_inf > 0 and h1_inf > 0
+
+    family_rows = []
+    for d_str in deltas:
+        delta = mp.mpf(d_str)
+        h2 = eta / mp.log(1 / delta)
+        s2 = (1 + delta) * M2
+        row = solve_two_step(alpha0, t1, ap_t1, M, J, s1, s2, h2, find_pole=(delta >= mp.mpf("1e-6")))
+        ex = row.pop("_exact")
+        assert row["herglotz_valid"] is True, f"Family violated Herglotz positivity at delta={d_str}: {row}"
+        assert ex["b"] > 0 and ex["h1"] > 0 and ex["h2"] > 0
+        # Exact leading asymptotic Gamma_BW_asymp(delta) = (pi * M * h1_inf / eta) * delta * ln(1/delta)
+        gamma_asymp = (mp.pi * M * h1_inf / eta) * delta * mp.log(1 / delta)
+        ratio = ex["gamma_bw"] / gamma_asymp
+        # Finite Theorem 3.2(a) check: Im alpha(M^2) = h1 >= -E_obs / D_plus = h1_0
+        assert ex["h1"] >= h1_0 - mp.mpf("1e-70")
+        row["delta"] = d_str
+        row["threshold"] = threshold_label
+        row["Gamma_BW_asymp_GeV"] = mp.nstr(gamma_asymp, 12)
+        row["ratio_Gamma_over_asymp"] = mp.nstr(ratio, 12)
+        row["b_minus_b_inf"] = mp.nstr(ex["b"] - b_inf, 10)
+        row["h1_minus_h1_inf"] = mp.nstr(ex["h1"] - h1_inf, 10)
+        row["finite_Im_alpha_bound_h1_min"] = mp.nstr(h1_0, 12)
+        row["finite_bound_holds"] = bool(ex["h1"] >= h1_0 - mp.mpf("1e-70"))
+        family_rows.append(row)
+
+    # Check convergence of Gamma_BW / Gamma_BW_asymp -> 1 as delta -> 0
+    last_ratio_err = abs(mp.mpf(family_rows[-1]["ratio_Gamma_over_asymp"]) - 1)
+    assert last_ratio_err < mp.mpf("0.05"), f"Asymptotic ratio did not converge: {family_rows[-1]['ratio_Gamma_over_asymp']}"
+
+    # Also verify exact baseline row cleanly
+    base_ex = base.pop("_exact")
+    base["delta"] = "inf (h2=0)"
+    base["threshold"] = threshold_label
+    base["finite_Im_alpha_bound_h1_min"] = mp.nstr(h1_0, 12)
+    base["finite_bound_holds"] = bool(base_ex["h1"] >= h1_0 - mp.mpf("1e-70"))
+
+    # Reviewer Schuture's fixed-point example (s2 = 1.1 M^2, h2 = 1.0)
+    schut = solve_two_step(alpha0, t1, ap_t1, M, J, s1, mp.mpf("1.1") * M2, mp.mpf("1.0"), find_pole=True)
+    schut_ex = schut.pop("_exact")
+    assert schut["herglotz_valid"] is True
+    schut["delta"] = "0.1 (Schuture fixed h2=1)"
+    schut["threshold"] = threshold_label
+    schut["finite_Im_alpha_bound_h1_min"] = mp.nstr(h1_0, 12)
+    schut["finite_bound_holds"] = bool(schut_ex["h1"] >= h1_0 - mp.mpf("1e-70"))
+
+    # Explicit negative control: fixed h2 = 1.0 at delta = 1e-6 violates b >= 0!
+    neg_fixed = solve_two_step(alpha0, t1, ap_t1, M, J, s1, (1 + mp.mpf("1e-6")) * M2, mp.mpf("1.0"), find_pole=False)
+    neg_ex = neg_fixed.pop("_exact")
+    assert neg_ex["b"] < 0 and neg_fixed["herglotz_valid"] is False
+    neg_fixed["delta"] = "1e-6 (fixed h2=1 NEGATIVE CONTROL)"
+    neg_fixed["threshold"] = threshold_label
+    neg_fixed["eta_effective"] = mp.nstr(mp.mpf("1.0") * mp.log(mp.mpf("1e6")), 10)
+
+    return {
+        "threshold": threshold_label,
+        "s1_GeV2": mp.nstr(s1, 10),
+        "eta": mp.nstr(eta, 10),
+        "eta_max": mp.nstr(eta_max, 12),
+        "D_plus_t0_t1_M2": mp.nstr(Dp, 12),
+        "b0_GeV_m2": mp.nstr(b0, 12),
+        "h1_0_sharp_min": mp.nstr(h1_0, 12),
+        "b_inf_GeV_m2": mp.nstr(b_inf, 12),
+        "h1_inf": mp.nstr(h1_inf, 12),
+        "single_step_baseline": base,
+        "schuture_1p1_h2_1": schut,
+        "fixed_h2_1_delta_1e-6_neg_control": neg_fixed,
+        "eta_family_rows": family_rows,
     }
 
 
@@ -130,17 +225,18 @@ def main() -> None:
     out_path = Path(__file__).resolve().parent.parent / "data" / "results_t3.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
-    # --- Symbolic verification of once- and twice-subtracted Herglotz kernels ---
-    t, s, M2 = sp.symbols("t s M2", positive=True)
-    # 1/(s*(s-t)) - 1/s^2 = t / (s^2*(s-t))
-    diff_id = sp.simplify(t / (s * (s - t)) - t / s**2 - t**2 / (s**2 * (s - t)))
-    assert diff_id == 0
-    # Derivatives of K(t,s) = t / (s*(s-t)) for t < s:
+    # --- Symbolic verification of once-subtracted Herglotz kernels ---
+    t, s = sp.symbols("t s", positive=True)
     K = t / (s * (s - t))
     assert sp.simplify(sp.diff(K, t) - 1 / (s - t)**2) == 0
     assert sp.simplify(sp.diff(K, t, 2) - 2 / (s - t)**3) == 0
+    # Verify exact sign of g(s) = M^2/(s*(s-M^2)) - M^2/(s-t1)^2 for t1 <= 0:
+    # Rewrite at t1 = 0: M^2/(s*(s-M^2)) - M^2/s^2 = M^4 / (s^2*(s-M^2))
+    M2 = sp.Symbol("M2", positive=True)
+    g0 = sp.simplify(M2 / (s * (s - M2)) - M2 / s**2)
+    assert g0 == M2**2 / (s**2 * (s - M2))
 
-    # --- Part A: Explicit two-step counterexamples (No-Go: inf Gamma_BW = 0) ---
+    # --- Part A & B: Rigorous vanishing-h2(delta) family + finite Theorem 3.2(a) bound ---
     alpha0 = mp.mpf("0.95")
     t1 = mp.mpf("-0.6")
     ap_t1 = mp.mpf("0.25")
@@ -149,160 +245,99 @@ def main() -> None:
     m_pi = mp.mpf("0.13957039")
     s1_3pi = 9 * m_pi * m_pi
     s1_rhow = (mp.mpf("0.77526") + mp.mpf("0.78266")) ** 2
+    eta = mp.mpf("1.0")
+    deltas = ["1e-1", "1e-2", "1e-4", "1e-6", "1e-9", "1e-12"]
 
-    # First reproduce reviewer Schuture's diagnostic points on #11705 (s2 = 1.1 M^2, h2 = 1.0)
-    # and then show Gamma_BW -> 0 monotonically as s2 -> M^2+ with h2 -> 0 properly!
-    counterexamples_3pi = []
-    for label, s2_fac, h2_str in [
-        ("single_step_h2_0", "1.1", "0.0"),
-        ("schuture_1p1_h2_1", "1.1", "1.0"),
-        ("delta_0p05_h2_0p6", "1.05", "0.6"),
-        ("delta_0p01_h2_0p35", "1.01", "0.35"),
-        ("delta_0p001_h2_0p2", "1.001", "0.2"),
-        ("delta_1e-4_h2_0p15", "1.0001", "0.15"),
-        ("delta_1e-6_h2_0p10", "1.000001", "0.10"),
-    ]:
-        row = solve_two_step(alpha0, t1, ap_t1, M, J, s1_3pi, mp.mpf(s2_fac) * M * M, mp.mpf(h2_str))
-        row["label"] = label
-        row["threshold"] = "3pi (9 m_pi^2)"
-        assert row["herglotz_valid"] is True, f"Invalid Herglotz counterexample: {row}"
-        counterexamples_3pi.append(row)
+    fam_3pi = analyze_eta_family(alpha0, t1, ap_t1, M, J, s1_3pi, eta, deltas, "3pi (9 m_pi^2)")
+    fam_rhow = analyze_eta_family(alpha0, t1, ap_t1, M, J, s1_rhow, eta, deltas, "rho-omega")
 
-    counterexamples_rhow = []
-    for label, s2_fac, h2_str in [
-        ("single_step_h2_0", "1.1", "0.0"),
-        ("schuture_1p1_h2_1", "1.1", "1.0"),
-        ("delta_0p01_h2_0p35", "1.01", "0.35"),
-        ("delta_1e-4_h2_0p15", "1.0001", "0.15"),
-        ("delta_1e-6_h2_0p10", "1.000001", "0.10"),
-    ]:
-        row = solve_two_step(alpha0, t1, ap_t1, M, J, s1_rhow, mp.mpf(s2_fac) * M * M, mp.mpf(h2_str))
-        row["label"] = label
-        row["threshold"] = "rho-omega"
-        assert row["herglotz_valid"] is True, f"Invalid Herglotz counterexample: {row}"
-        counterexamples_rhow.append(row)
+    # Verify exact integral identity for constant step h=1 on [s1, inf):
+    # PV int_{s1}^inf [M^2/(s(s-M^2)) - M^2/(s-t1)^2] ds = -pi * D_plus(s1, t1, M^2)
+    M2_mp = M * M
+    for s1_chk in (s1_3pi, s1_rhow):
+        lhs_re = step_re(M2_mp, s1_chk) - M2_mp * step_re_deriv(t1, s1_chk)
+        rhs_re = -D_plus(s1_chk, t1, M2_mp)
+        assert abs(lhs_re - rhs_re) < mp.mpf("1e-70")
 
-    # Confirm strict monotone collapse of Gamma_BW well below single-step value AND toward 0!
-    g_single_3pi = float(counterexamples_3pi[0]["Gamma_BW_GeV"])
-    g_schut_3pi = float(counterexamples_3pi[1]["Gamma_BW_GeV"])
-    g_tiny_3pi = float(counterexamples_3pi[-1]["Gamma_BW_GeV"])
-    assert g_schut_3pi < g_single_3pi
-    assert g_tiny_3pi < 1e-4
+    # Verify pointwise sign of g(s) = M^2/(s(s-M^2)) - M^2/(s-t1)^2 on both sides of M^2
+    for s_lo in (s1_3pi, mp.mpf("1.0"), mp.mpf("10.0"), M2_mp - mp.mpf("0.01")):
+        g_lo = M2_mp / (s_lo * (s_lo - M2_mp)) - M2_mp / (s_lo - t1) ** 2
+        assert g_lo < 0
+    for s_hi in (M2_mp + mp.mpf("0.01"), mp.mpf("20.0"), mp.mpf("100.0")):
+        g_hi = M2_mp / (s_hi * (s_hi - M2_mp)) - M2_mp / (s_hi - t1) ** 2
+        assert g_hi > 0
 
-    # Also verify exact second-sheet pole narrows as well (Wait: check delta_0p05 vs single_step;
-    # for tiny delta << h1/Re alpha', the pole sits in the shadow of the s2 branch point so we report pole_II_found honestly!)
-    # Check asymptotic theorem for fixed h2 = eta / ln(1/delta) with delta -> 0:
-    #   delta Re alpha(M^2) = (h2/pi) ln((1+delta)/delta) ~ eta/pi (O(1))
-    #   delta Re alpha'(M^2) = h2 / (pi * M^2 * delta) ~ eta / (pi * M^2 * delta * ln(1/delta)) -> +inf!
-    #   => Gamma_BW -> 0 unconditionally for ANY fixed alpha0, t1, ap_t1, M, J, s1!
+    # Non-monotone negative control for Theorem 3.2(a):
+    # A finite boxcar rho(s) = h_box on [s1, s2_box] with s2_box < M^2 has Im alpha(M^2) = 0,
+    # yet matches alpha(0)=0.95, alpha'(t1)=0.25, Re alpha(M^2)=3 with b >= 0 and h_box >= 0!
+    # This proves the non-decreasing hypothesis on rho(s) is genuinely necessary for Im alpha(M^2) > 0.
+    s_a, s_b = s1_3pi, mp.mpf("10.0")  # strictly below M^2 = 17.64!
+    # K_box(t) = (1/pi) ln|((s_b - t)*s_a) / ((s_a - t)*s_b)|; K'_box(t) = (1/pi)[1/(s_a-t) - 1/(s_b-t)]
+    k_box_M2 = (step_re(M2_mp, s_a) - step_re(M2_mp, s_b))
+    dk_box_t1 = (step_re_deriv(t1, s_a) - step_re_deriv(t1, s_b))
+    det_box = k_box_M2 - M2_mp * dk_box_t1
+    b_box = (ap_t1 * k_box_M2 - dk_box_t1 * (J - alpha0)) / det_box
+    h_box = (J - alpha0 - M2_mp * ap_t1) / det_box
+    assert abs(b_box + h_box * dk_box_t1 - ap_t1) < mp.mpf("1e-70")
+    assert abs(alpha0 + b_box * M2_mp + h_box * k_box_M2 - J) < mp.mpf("1e-70")
+    assert b_box >= 0 and h_box > 0
+    nonmonotone_neg_control = {
+        "description": "Boxcar rho(s) = h_box on [9 m_pi^2, 10.0 GeV^2] (strictly below M^2 = 17.64 GeV^2)",
+        "s_a_GeV2": mp.nstr(s_a, 10),
+        "s_b_GeV2": mp.nstr(s_b, 10),
+        "b_GeV_m2": mp.nstr(b_box, 12),
+        "h_box": mp.nstr(h_box, 12),
+        "Im_alpha_M2": "0.0",
+        "E_obs_t1": mp.nstr(J - alpha0 - ap_t1 * M2_mp, 12),
+        "herglotz_valid": bool(b_box >= 0 and h_box > 0),
+        "shows_monotonicity_necessary": True,
+    }
 
-    # --- Part B: Unconditional Nonlinearity-Excess E(M^2) & Conditional Slope-Capped Bounds ---
-    # Exact identity: E(M^2) = J - alpha(0) - alpha'(0)*M^2 = (M^4/pi) PV int_{t0}^inf rho(s)/(s^2*(s-M^2)) ds
-    # Check numerically on the counterexamples (at full 80-dps!) that the sub-M^2 integral strictly satisfies the bound!
-    excess_checks = []
-    for row in counterexamples_3pi:
-        ex = row.pop("_exact")
-        h1_val = ex["h1"]
-        h2_val = ex["h2"]
-        b_val = ex["b"]
-        s2_val = ex["s2"]
-        ap0_val = b_val + h1_val * step_re_deriv(0, s1_3pi) + h2_val * step_re_deriv(0, s2_val)
-        E_val = J - alpha0 - ap0_val * M * M
-        I_h1 = h1_val * (step_re(M * M, s1_3pi) - step_re_deriv(0, s1_3pi) * M * M)
-        I_h2 = h2_val * (step_re(M * M, s2_val) - step_re_deriv(0, s2_val) * M * M)
-        assert abs((I_h1 + I_h2) - E_val) < mp.mpf("1e-65")
-        assert I_h2 >= 0
-        assert -I_h1 >= -E_val - mp.mpf("1e-65")
-        assert ap0_val >= ap_t1 - mp.mpf("1e-65")
-        E_obs = J - alpha0 - ap_t1 * M * M
-        assert -I_h1 >= -E_obs - mp.mpf("1e-65")
-        excess_checks.append({
-            "label": row["label"],
-            "alpha_p_0": mp.nstr(ap0_val, 12),
-            "E_at_0": mp.nstr(E_val, 12),
-            "E_obs_t1": mp.nstr(E_obs, 12),
-            "neg_I_h1_below_M2_plus_tail": mp.nstr(-I_h1, 12),
-            "I_h2_above_M2": mp.nstr(I_h2, 12),
-            "h1_min_if_single_step": mp.nstr((-E_obs) / (step_re_deriv(0, s1_3pi) * M * M - step_re(M * M, s1_3pi)), 12),
-            "bound_holds": bool(-I_h1 >= -E_obs - mp.mpf("1e-65")),
-        })
-    for row in counterexamples_rhow:
-        row.pop("_exact", None)
+    # Explicit D_+(t0, 0, M^2) = 0 critical ratio x_0 = 1 + W_0(e^{-1}) ~ 1.27846454
+    x0_crit = 1 + mp.lambertw(mp.exp(-1))
+    assert abs(x0_crit + mp.log(x0_crit - 1)) < mp.mpf("1e-70")
 
-    # Exact theorem for ANY Herglotz function with Im alpha(s) >= 0 and s2 > M^2:
-    #   Decompose Im alpha(s) = rho_<(s) on [t0, M^2) + rho_>(s) on [M^2, inf)
-    #   Then for any alpha(t) with Re alpha(M^2) = J:
-    #     E_obs(t1) = J - alpha(0) - alpha'(t1)*M^2 >= J - alpha(0) - alpha'(0)*M^2
-    #               = I_<(M^2) + I_>(M^2) >= I_<(M^2),
-    #   where I_>(M^2) = (M^4/pi) int_{M^2}^inf rho_>(s)/(s^2*(s-M^2)) ds >= 0.
-    #   Wait: if rho(s) has a jump at s1 and stays >= h_flat on [M^2 - eps, M^2 + eps], split off the constant
-    #   h_0 = rho(M^2) on [s1, inf): even simpler, the ONCE-subtracted excess using K(M^2, s) - M^2 K'(0, s)
-    #   is STRICTLY POSITIVE for every s > M^2! Prove symbolically via series / inequality:
-    #   For u = s/M^2 > 1: f(u) = 1/(u(u-1)) - 1/u^2 = 1/(u^2(u-1)) > 0 identically!
-    u = sp.Symbol("u", real=True)
-    f_u = sp.simplify(1 / (u * (u - 1)) - 1 / u**2)
-    assert f_u == 1 / (u**2 * (u - 1))
-    # Also verify for step at s_c = u * M^2 (u > 1): -ln(1 - 1/u) - 1/u = sum_{k=2}^inf 1/(k * u^k) > 0 strictly!
-    for u_val in [1.0001, 1.01, 1.1, 2.0, 10.0]:
-        val_u = -mp.log(1 - 1 / mp.mpf(str(u_val))) - 1 / mp.mpf(str(u_val))
-        assert val_u > 0
-
-    # Conditional lower bound on Gamma_BW GIVEN a user-declared slope ceiling Re alpha'(M^2) <= Lambda'
-    # AND a declared constant-step-equivalent Im alpha(M^2) = h1:
-    # For the single-step benchmark (h2 = 0), compute the exact model-dependent (h1, Gamma_BW) AND
-    # the exact conditional curve Gamma_min(Lambda') = h1_single / (M * Lambda').
+    # Conditional slope-capped lower bound on Gamma_BW GIVEN non-decreasing rho AND Re alpha'(M^2) <= Lambda'
+    h1_min_3pi = mp.mpf(fam_3pi["h1_0_sharp_min"])
+    h1_min_rhow = mp.mpf(fam_rhow["h1_0_sharp_min"])
     conditional_slope_table = []
-    E_obs_3pi = J - alpha0 - ap_t1 * M * M
-    # Exact kernel for constant step starting at t0: D(t0, M2) = M2/(pi*t0) - (1/pi)*ln(M2/t0 - 1)
-    # Wait: include exact t1=-0.6 constraint too! Using solve_two_step with h2=0:
-    ss_3pi = counterexamples_3pi[0]
-    ss_rhow = counterexamples_rhow[0]
     for lp_str in ["0.15", "0.25", "0.50", "1.00", "2.00", "5.00"]:
         lp = mp.mpf(lp_str)
         conditional_slope_table.append({
             "Lambda_prime_GeV_m2": lp_str,
-            "Gamma_if_Im_eq_h1_3pi_GeV": mp.nstr(mp.mpf(ss_3pi["h1_Im_alpha_M2"]) / (M * lp), 10),
-            "Gamma_if_Im_eq_h1_rhow_GeV": mp.nstr(mp.mpf(ss_rhow["h1_Im_alpha_M2"]) / (M * lp), 10),
+            "Gamma_min_3pi_nondec_GeV": mp.nstr(h1_min_3pi / (M * lp), 10),
+            "Gamma_min_rhow_nondec_GeV": mp.nstr(h1_min_rhow / (M * lp), 10),
         })
 
-    # Also test a smooth, non-decreasing power-law spectral model Im alpha(s) = c * (s - s0)^p * Theta(s - s0)
-    # (explicitly labeled MODEL-DEPENDENT benchmark, p = 1/2 two-body phase space!)
-    # For p = 1/2, (t/pi) int_{s0}^inf sqrt(s-s0)/(s*(s-t)) ds has exact closed form (subtracted at 0):
-    # Let x = sqrt(s - s0): 2*t/pi int_0^inf x^2/((x^2+s0)(x^2+s0-t)) dx
-    # For t < s0: = (2/pi) * [ pi/2 * (sqrt(s0) - sqrt(s0 - t)) ] = sqrt(s0) - sqrt(s0 - t)? Wait: check at t->0!
-    # Derivative at t=0: 1/(2 sqrt(s0)). For t > s0 (t+i0+): sqrt(s0 - t - i0+) = -i sqrt(t - s0), so
-    #   I_{1/2}(t) = c * [sqrt(s0) + i sqrt(t - s0)]! Check real part for t > s0: Re I_{1/2}(t) = c sqrt(s0) (CONSTANT!).
-    # Wait: that converges with 1 subtraction (Im ~ sqrt(s)), giving Re = const for t > s0! Verify numerically with mpmath.quad!
+    # Smooth model-dependent benchmark: Im alpha(s) = c * sqrt(s - s0) * Theta(s - s0) (s0 = rho-omega)
     s0_test = mp.mpf("2.426")
     t_test = mp.mpf("1.0")
     num_half = (t_test / mp.pi) * mp.quad(lambda s: mp.sqrt(s - s0_test) / (s * (s - t_test)), [s0_test, mp.inf])
     ana_half = mp.sqrt(s0_test) - mp.sqrt(s0_test - t_test)
     assert abs(num_half - ana_half) < mp.mpf("1e-20")
-    # Notice: for p = 1/2, Re I_{1/2}(M^2) = c sqrt(s0) is independent of M^2, so matching alpha(0), alpha'(t1), Re alpha(M^2)
-    # gives a linear system with exact closed form (test b >= 0, c >= 0!):
-    M2 = M * M
     dK_half_t1 = mp.mpf(1) / (2 * mp.sqrt(s0_test - t1))
     K_half_M2 = mp.sqrt(s0_test)
-    # b + c * dK_half_t1 = ap_t1, b*M2 + c * K_half_M2 = J - alpha0
-    det_h = K_half_M2 - M2 * dK_half_t1
+    det_h = K_half_M2 - M2_mp * dK_half_t1
     b_h = (ap_t1 * K_half_M2 - dK_half_t1 * (J - alpha0)) / det_h
-    c_h = ((J - alpha0) - M2 * ap_t1) / det_h
+    c_h = ((J - alpha0) - M2_mp * ap_t1) / det_h
+    im_half = c_h * mp.sqrt(M2_mp - s0_test)
+    # Check Theorem 3.2(a) holds on the non-decreasing square-root model too!
+    assert im_half >= -((J - alpha0 - ap_t1 * M2_mp) / D_plus(s0_test, t1, M2_mp))
     sqrt_model = {
         "model": "Im_alpha(s) = c * sqrt(s - s0) * Theta(s - s0) (model-dependent benchmark, s0=rho-omega)",
         "s0_GeV2": mp.nstr(s0_test, 10),
         "b_GeV_m2": mp.nstr(b_h, 12),
         "c_GeV_m1": mp.nstr(c_h, 12),
         "herglotz_valid": bool(b_h >= 0 and c_h >= 0),
-        "Im_alpha_M2": mp.nstr(c_h * mp.sqrt(M2 - s0_test), 12),
+        "Im_alpha_M2": mp.nstr(im_half, 12),
         "Re_alphap_M2": mp.nstr(b_h, 12),
-        "Gamma_BW_GeV": mp.nstr(c_h * mp.sqrt(M2 - s0_test) / (M * b_h), 12),
-        "note": "Exact closed-form square-root model; yields different (larger) Gamma_BW than single-step model because Im alpha grows as sqrt(s) while Re alpha' stays constant = b above threshold!",
+        "Gamma_BW_GeV": mp.nstr(im_half / (M * b_h), 12),
+        "finite_bound_holds": bool(im_half >= -((J - alpha0 - ap_t1 * M2_mp) / D_plus(s0_test, t1, M2_mp))),
+        "note": "Exact closed-form square-root model; yields much larger Gamma_BW than single-step model because Im alpha grows as sqrt(s) while Re alpha' stays constant = b above threshold.",
     }
 
     # --- Part C: Scale-setting-invariant Regge-trajectory diagnostics & lattice/model atlas ---
-    # Primary source masses read directly from PDFs:
     spectra = [
-        # (name, source, M_1mm, err_1mm_stat, M_2mm, M_3mm, err_3mm_stat, M_5mm, units, scale_note)
         {
             "name": "Morningstar_Peardon_1999",
             "source": "arXiv:hep-lat/9901004 Table VII (PRD 60, 034509)",
@@ -359,9 +394,7 @@ def main() -> None:
 
     regge_diagnostics = []
     for sp_row in spectra:
-        m1 = sp_row["M_1mm"]
-        m3 = sp_row["M_3mm"]
-        m5 = sp_row["M_5mm"]
+        m1, m3, m5 = sp_row["M_1mm"], sp_row["M_3mm"], sp_row["M_5mm"]
         rec = {
             "name": sp_row["name"],
             "source": sp_row["source"],
@@ -372,7 +405,6 @@ def main() -> None:
         if m1 is not None and m3 is not None:
             r31 = m3 / m1
             r31_sq = r31 * r31
-            # Same linear trajectory (J=1, J=3): alpha' = 2/(M3^2 - M1^2), alpha0 = (R31^2 - 3)/(R31^2 - 1)
             ap_13 = 2.0 / (m3 * m3 - m1 * m1)
             a0_13 = (r31_sq - 3.0) / (r31_sq - 1.0)
             rec["R_31_scale_invariant"] = f"{r31:.6f}"
@@ -381,16 +413,14 @@ def main() -> None:
             rec["alpha_p_if_1mm_3mm_linear_GeV_m2"] = f"{ap_13:.6f}"
             rec["alpha_0_if_1mm_3mm_linear"] = f"{a0_13:.6f}"
             rec["supports_1mm_3mm_same_linear_alpha0_ge_0"] = bool(r31_sq >= 3.0)
-            # Propagate statistical uncertainty on R_31 using dimensionless r0M if available
             if sp_row.get("r0M_1mm") is not None and sp_row.get("r0M_3mm") is not None:
                 rm1, rm3 = sp_row["r0M_1mm"], sp_row["r0M_3mm"]
-                s1, s3 = sp_row["r0M_1mm_stat"], sp_row["r0M_3mm_stat"]
+                s1_e, s3_e = sp_row["r0M_1mm_stat"], sp_row["r0M_3mm_stat"]
                 r_dim = rm3 / rm1
-                r_err = r_dim * float(mp.sqrt((s3 / rm3) ** 2 + (s1 / rm1) ** 2))
+                r_err = r_dim * float(mp.sqrt((s3_e / rm3) ** 2 + (s1_e / rm1) ** 2))
                 rec["R_31_from_r0M"] = f"{r_dim:.6f} +/- {r_err:.6f}"
                 rec["sigma_below_sqrt3"] = f"{(float(mp.sqrt(3)) - r_dim) / r_err:.2f}"
         if m3 is not None:
-            # Critical slope alpha'_crit = (3 - alpha0) / M_3^2 separating E > 0 from E < 0
             rec["alpha_p_crit_for_alpha0_0p95"] = f"{(3.0 - 0.95) / (m3 * m3):.6f}"
             rec["alpha_p_crit_for_alpha0_1p00"] = f"{(3.0 - 1.00) / (m3 * m3):.6f}"
             rec["E_at_alpha0_0p95_ap_0p25"] = f"{3.0 - 0.95 - 0.25 * m3 * m3:.6f}"
@@ -406,7 +436,6 @@ def main() -> None:
             rec["alpha_0_35_linear"] = f"{a0_35:.6f}"
         regge_diagnostics.append(rec)
 
-    # OLS linear fits to hep-ph/0507205 Table I (J = 3, 5, 7) vs printed equations on p. 4
     ols_audits = []
     for label, masses, printed_ap, printed_a0 in [
         ("H_eff^g (hep-ph/0507205)", [(3, 4.15), (5, 5.05), (7, 5.90)], 0.23, -0.88),
@@ -426,23 +455,23 @@ def main() -> None:
             "delta_alpha_0": f"{intercept - printed_a0:.6f}",
         })
 
-    # Verify Pomeron trajectory check in Card Source 4 (2609.16790 p. 24):
-    # alpha_P(t) = 1.08 + 0.25 t = 2 => M_2++ = sqrt(0.92 / 0.25) = 1.91833 GeV (vs printed "2.1-2.2 GeV")
     m2pp_from_line = mp.sqrt((mp.mpf("2") - mp.mpf("1.08")) / mp.mpf("0.25"))
     assert abs(float(m2pp_from_line) - 1.9183326) < 1e-6
 
     out = {
-        "theorem": "T3_Herglotz_continuation_nogo_excess_scale_invariant_Regge",
+        "theorem": "T3_Herglotz_continuation_nogo_finite_Im_bound_scale_invariant_Regge",
         "symbolic_identities_verified": True,
         "part_A_nogo_counterexamples": {
-            "statement": "For any alpha(0) < J, t1 <= 0, alpha'(t1) > 0, t0 < M^2, and eps > 0, there exists a Herglotz function with Im alpha >= 0 and c_inf >= 0 matching alpha(0), alpha'(t1), and Re alpha(M^2) = J whose narrow-width ratio Gamma_BW = Im alpha(M^2) / (M Re alpha'(M^2)) < eps. Thus inf Gamma_BW = 0 without an added upper bound on Re alpha'(M^2).",
-            "credit": "Explicitly acknowledges reviewer Schuture's two-step counterexample on OpenRSI issue #11705 (comment 8168690381).",
-            "threshold_3pi": counterexamples_3pi,
-            "threshold_rhow": counterexamples_rhow,
+            "statement": "For any strictly interior single-step baseline (b0 > 0, h1_0 > 0), any fixed 0 < eta < eta_max = pi * b0 * D_plus / K1'(t1), and s2(delta) = (1 + delta) M^2 with h2(delta) = eta / ln(1/delta), there exists delta_0(eta) > 0 such that for all 0 < delta < delta_0(eta), b(delta) > 0, h1(delta) > 0, h2(delta) > 0 (valid Herglotz, non-decreasing rho), Re alpha'(M^2) ~ eta / (pi M^2 delta ln(1/delta)) -> +inf, and Gamma_BW(delta) ~ (pi M h1_inf / eta) delta ln(1/delta) -> 0+. Thus inf Gamma_BW = 0 without an explicit upper bound on Re alpha'(M^2). By contrast, holding h2 fixed as delta -> 0 forces b(delta) -> -inf (violating Herglotz positivity).",
+            "credit": "Explicitly acknowledges reviewer Schuture's two-step counterexample on #11705 (comment 8168690381) and revision-1 critique on #14784 (comment 8215621187).",
+            "family_3pi": fam_3pi,
+            "family_rhow": fam_rhow,
         },
-        "part_B_unconditional_excess_and_conditional_models": {
-            "statement": "E_obs(t1) = J - alpha(0) - alpha'(t1)*M^2 >= E(0) = I_<(M^2) + I_>(M^2) >= I_<(M^2) unconditionally, since the twice-subtracted kernel 1/(u^2*(u-1)) > 0 for all u = s/M^2 > 1.",
-            "excess_checks_3pi": excess_checks,
+        "part_B_finite_Im_alpha_bound_and_models": {
+            "statement": "For any once-subtracted Herglotz function with b >= 0, non-decreasing rho(s) on [t0, inf), finite Re alpha(M^2) = J, and D_plus(t0, t1, M^2) = (1/pi)*[M^2/(t0 - t1) + ln(M^2/t0 - 1)] > 0 (with t1 <= 0 < t0 < M^2), the subtracted integrand [rho(s) - rho(M^2)]*[M^2/(s(s-M^2)) - M^2/(s-t1)^2] is pointwise >= 0 everywhere on (t0, inf) \\ {M^2}, proving the exact, finite, sharp lower bound Im alpha(M^2) >= -E_obs(t1) / D_plus(t0, t1, M^2) = [alpha(0) + alpha'(t1) M^2 - J] / D_plus(t0, t1, M^2) (equality holds iff rho(s) = h1_0 * Theta(s - t0)). No divergent splitting I_</I_> is used.",
+            "x0_crit_t1_zero": mp.nstr(x0_crit, 12),
+            "E_obs_t1_GeV": mp.nstr(J - alpha0 - ap_t1 * M2_mp, 12),
+            "nonmonotone_negative_control": nonmonotone_neg_control,
             "conditional_slope_capped_Gamma_min": conditional_slope_table,
             "sqrt_threshold_model_dependent": sqrt_model,
         },
@@ -460,10 +489,11 @@ def main() -> None:
 
     out_path.write_text(json.dumps(out, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(f"Wrote {out_path}")
-    print(f"  3pi single-step Gamma_BW = {g_single_3pi:.4f} GeV; Schuture 1.1*M^2 h2=1 -> {g_schut_3pi:.4f} GeV; delta=1e-6 -> {g_tiny_3pi:.3e} GeV")
-    print(f"  2609.16790 p.24 Pomeron M_2++ exact = {mp.nstr(m2pp_from_line, 6)} GeV (vs printed 2.1-2.2 GeV)")
-    for d in regge_diagnostics[:3]:
-        print(f"  {d['name']}: R_31={d.get('R_31_scale_invariant')}, alpha0_13={d.get('alpha_0_if_1mm_3mm_linear')}")
+    print(f"  3pi eta=1.0 (eta_max={fam_3pi['eta_max']}): b_inf={fam_3pi['b_inf_GeV_m2']}, h1_inf={fam_3pi['h1_inf']}, h1_0_sharp_min={fam_3pi['h1_0_sharp_min']}")
+    print(f"    delta=1e-12: b={fam_3pi['eta_family_rows'][-1]['b_GeV_m2']}, Gamma_BW={fam_3pi['eta_family_rows'][-1]['Gamma_BW_GeV']}, ratio={fam_3pi['eta_family_rows'][-1]['ratio_Gamma_over_asymp']}")
+    print(f"    fixed h2=1, delta=1e-6 NEG CONTROL: b={fam_3pi['fixed_h2_1_delta_1e-6_neg_control']['b_GeV_m2']} (valid={fam_3pi['fixed_h2_1_delta_1e-6_neg_control']['herglotz_valid']})")
+    print(f"  rho-omega eta=1.0 (eta_max={fam_rhow['eta_max']}): b_inf={fam_rhow['b_inf_GeV_m2']}, h1_0_sharp_min={fam_rhow['h1_0_sharp_min']}, delta=1e-12 Gamma_BW={fam_rhow['eta_family_rows'][-1]['Gamma_BW_GeV']}")
+    print(f"  nonmonotone boxcar NEG CONTROL: b={nonmonotone_neg_control['b_GeV_m2']}, h_box={nonmonotone_neg_control['h_box']}, Im_alpha(M^2)=0")
 
 
 if __name__ == "__main__":
