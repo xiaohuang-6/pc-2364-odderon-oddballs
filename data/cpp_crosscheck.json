@@ -1,0 +1,15 @@
+{
+  "T1_max_err": 7.105427357601e-15,
+  "T2_max_err": 4.44089209850063e-16,
+  "T3_max_err": 0,
+  "T3_schuture_1p1_h2_1_Gamma_BW_GeV": 0.283129603521677,
+  "T4_SetI_1pm_M_eq21_GeV": 3.32577586125363,
+  "T4_SetII_3mm_M_eq21_GeV": 6.07291962424441,
+  "T4_SetI_1pm_M_deriv_GeV": 2.86467829158121,
+  "T4_SetII_3mm_M_deriv_GeV": 5.44878564404644,
+  "T4_moment4_quad_rel_err": 1.19648007019577e-15,
+  "T5_dsdt0_mb_GeV2": 356.783366856243,
+  "T5_stouffer_Z_4p6": 5.67603710134948,
+  "T5_max_rel_err": 3.18643883887736e-16,
+  "all_passed": true
+}

@@ -1,0 +1,202 @@
+{
+  "checked_by_calculation": [
+    {
+      "computed": "f^abc -> C=+1, d^abc -> C=-1 (exact SU(3) Gell-Mann trace proof)",
+      "flagged": true,
+      "id": "AUD-01",
+      "note": "Card source 4 swaps the charge-conjugation parities of the antisymmetric (f^abc, C=+1) and symmetric (d^abc, C=-1) SU(3) three-gluon color singlets; hep-ph/0507205 (p. 2) and 2103.17201 (p. 1-2) have the correct assignment.",
+      "printed": "f^abc -> C=-1, d^abc -> C=+1",
+      "severity": "major_error",
+      "source": "arXiv:2609.16790v1 Table I & Sec. IIA (p. 6) [card source 4]"
+    },
+    {
+      "computed": "Isospin I=0 & G=-1 forbidden channels among those four: ['rho f0', 'rho eta']",
+      "flagged": true,
+      "id": "AUD-02",
+      "note": "Pure-gluon oddballs are strictly isoscalar (I=0, G=-1). Both rho f0 and rho eta carry I=1 (G=+1) and are isospin-forbidden strong decays; only omega f0 and omega eta satisfy I=0, G=-1.",
+      "printed": "Typical oddball examples: rho f0, omega f0, rho eta, omega eta",
+      "severity": "major_error",
+      "source": "arXiv:2609.16790v1 Sec. VD (p. 25) [card source 4]"
+    },
+    {
+      "computed": "sqrt((2 - 1.08)/0.25) = 1.9183 GeV (min relative gap 9.47%)",
+      "flagged": true,
+      "id": "AUD-03",
+      "note": "Exact linear inversion gives 1.9183 GeV, below the quoted 2.1-2.2 GeV range (which instead corresponds to alpha_P(0) ~ 0.79-0.90 at alpha'_P=0.25 or alpha'_P ~ 0.19-0.21 at alpha_P(0)=1.08).",
+      "printed": "alpha_P(t) = 1.08 + 0.25 t at J=2 gives M ~ 2.1-2.2 GeV",
+      "severity": "discrepancy",
+      "source": "arXiv:2609.16790v1 Sec. VC (p. 24) [card source 4]"
+    },
+    {
+      "computed": "2007.06422 Table 18 (r0=0.472(5) fm => r0^-1=418.07 MeV) gives 1-- = 4.03(7) GeV; |diff| = 0.190 GeV (2.71 sigma)",
+      "flagged": true,
+      "id": "AUD-04",
+      "note": "Huber et al. compilation value cited by 2609.16790 differs by 0.19 GeV from Athenodorou & Teper (2020) Table 18's 4.03(7) GeV (which matches 8.31 * 1.160 * 0.41807 = 4.030 GeV). Also p. 24 identifies 1-- rather than 3-- as the leading Odderon-trajectory state.",
+      "printed": "2609.16790 Table II attributes 1-- ~ 3.840(70) GeV to Ref. [24] (2007.06422) at r0^-1=418(5) MeV",
+      "severity": "discrepancy",
+      "source": "arXiv:2609.16790v1 Table II (p. 12) vs arXiv:2007.06422 Table 18"
+    },
+    {
+      "computed": "Literal Eq. (21) max|dM| = 0.6229 GeV (+0.41 to +0.62 GeV higher); differentiating alpha_s(M_B^2) in M_B^4 d(ln Pi)/d(M_B^2) gives max|dM| = 0.0053 GeV across ALL 12 rows! X_{3--} Set-I corner sign-flip = True",
+      "flagged": true,
+      "id": "AUD-05",
+      "note": "Exact 80-dps discovery: all 12 printed PC[%] ranges match to integer percent, AND all 12 printed Table I masses match M_B^4 d(ln Pi)/d(M_B^2) with alpha_s(M_B^2) differentiated to <= 0.0053 GeV, NOT the literal Eq. (21) ratio (which omits the negative d(alpha_s)/d(M_B^2) term). Set-I vs Set-II spreads M_{3--} by 2.104359 GeV.",
+      "printed": "All 12 Odderon masses (incl. X_{3--} Set-I = 3.47 (+?/-0.50) GeV) attributed to integral ratio Eq. (21)",
+      "severity": "major_discrepancy",
+      "source": "arXiv:2103.17201v2 Eqs. (21)-(32) & Table I [card source 1]"
+    },
+    {
+      "computed": "Color factors match=True; OLS(J=3,5,7): H_eff alpha_p=0.227176, alpha_0=-0.871358; H_M alpha_p=0.179105, alpha_0=0.248421",
+      "flagged": false,
+      "id": "AUD-06",
+      "note": "Exact color factors match verbatim. Exact unweighted OLS on printed (M_J^2, J) for J=3,5,7 matches H_M closely while H_eff differs slightly in intercept from the printed -0.88 (reflecting rounded masses / 3-5% MC error bars).",
+      "printed": "F_sc^+=F_sc^-=-3/2, F_an^+=3, F_an^-=0; alpha_eff=0.23t-0.88, alpha_M=0.18t+0.25",
+      "severity": "ok",
+      "source": "arXiv:hep-ph/0507205 Table I & p. 3-4 [card source 2]"
+    },
+    {
+      "computed": "0.362381*pi^2 = 3.5765571 (|diff|=2.89e-06); benchmark = 0.0144952 (|diff|=4.76e-06)",
+      "flagged": false,
+      "id": "AUD-07",
+      "note": "Exact conversion and benchmark agree with printed 6-digit and 3-digit rounded values.",
+      "printed": "0.362381 * pi^2 = 3.57656; benchmark (Nc=3,nf=3,alpha_s=0.2) lowering = 0.0145",
+      "severity": "ok",
+      "source": "arXiv:2611.37918v2 Eq. (2) & p. 2 (Prygarin, Sandeu, Yusuf, Nov/Dec 2026)"
+    },
+    {
+      "computed": "dim[1/(-t)] = GeV^-2, dim[1/alpha'_O] = GeV^+2, dim[alpha'_O] = GeV^-2; exact expansion gives [1/(-t) + i*pi*alpha'_O/2]",
+      "flagged": true,
+      "id": "AUD-08",
+      "note": "Exact algebra from Eq. (1) yields alpha'_O * [i + 2/(pi*alpha'_O*(-t))] = (2/pi)*[1/(-t) + i*pi*alpha'_O/2]; the physical forward-decoupling conclusion Gamma^2(t) ~ (-t)^N (N >= 1) is unaffected.",
+      "printed": "O(s,t) ~ const * Gamma^2(t) * [1/(-t) + i*pi/(2*alpha'_O)] * s",
+      "severity": "typo",
+      "source": "arXiv:2508.10072v1 Eq. (12) (Petrov, Aug 2025)"
+    },
+    {
+      "computed": "d sigma/dt(0) = 356.78 +/- 26.75; rescale = 0.9558; Z_two(0.00061)=3.4271; Stouffer(+4.6)=5.6760",
+      "flagged": false,
+      "id": "AUD-09",
+      "note": "Optical theorem and rescale factor reproduce Eq. (3) and p. 7 exactly; p=0.00061 corresponds to 3.427 sigma two-sided (3.234 one-sided), and Stouffer with 4.6 sigma yields 5.68 sigma (~5.7 sigma).",
+      "printed": "d sigma/dt(0) = 357 +/- 26 mb/GeV^2; rescale = 0.954 +/- 0.071; p = 0.00061 (3.4 sigma); combined 5.3-5.7 sigma",
+      "severity": "ok",
+      "source": "arXiv:2012.03981v2 Eq. (3) & p. 7 [card source 3]"
+    },
+    {
+      "computed": "sqrt(sigma)=0.48496 GeV; max |M_calc - M_Table18| = 0.0076 GeV across 7 C=-1 states",
+      "flagged": false,
+      "id": "AUD-10",
+      "note": "All seven C=-1 states in Table 18 match Table 17 conversion to rounding precision (<= 0.005 GeV).",
+      "printed": "Table 18 physical GeV masses from Table 17 using r0=0.472(5) fm and r0*sqrt(sigma)=1.160(6)",
+      "severity": "ok",
+      "source": "arXiv:2007.06422 Tables 17 & 18 (Athenodorou & Teper, 2020)"
+    },
+    {
+      "computed": "max |r0*M_G*0.410 - M_G| = 0.0043 GeV across 7 C=-1 states",
+      "flagged": false,
+      "id": "AUD-11",
+      "note": "All seven C=-1 masses match r0^-1 = 410 MeV conversion to <= 5 MeV; note harmless typographical double parenthesis in '10.25(4))(10)' in the printed Table XXI.",
+      "printed": "M_G = r0*M_G * 0.410 GeV; row 3-- prints '10.25(4))(10)' (extra closing parenthesis typo)",
+      "severity": "ok",
+      "source": "arXiv:hep-lat/0510074 Table XXI (Chen et al., PRD 73, 014516, 2006)"
+    },
+    {
+      "computed": "2-- -> omega^3 L_min=2 (rho rho omega L_min=0); 3-- -> rho rho pi L_min=2; 1+- -> 3pi(I=0) L_min=1 (all-neutral forbidden C=+1)",
+      "flagged": true,
+      "id": "AUD-12",
+      "note": "Exact Bose & isospin selection rules confirm 2-- -> VVV S-wave holds for rho rho omega (not identical omega^3), 3-- -> rho rho pi requires D-wave (L=2), and 1+- -> PPP requires charged pi+pi-pi0 (not neutral pi0^3).",
+      "printed": "2-- -> VVP, VVV (S-wave); 3-- -> VVV (S-wave); 1+- -> PPP, VPP, VVP, VVV (P-wave)",
+      "severity": "refinement",
+      "source": "arXiv:2103.17201v2 p. 4 decay patterns [card source 1]"
+    }
+  ],
+  "checked_by_calculation_count": 12,
+  "flagged_count": 7,
+  "manual_reading_only": [
+    {
+      "claim": "D0+TOTEM title retitled from arXiv preprint to PRL 127, 062003; Crossref confirms 10.1103/PhysRevLett.127.062001 is unrelated NNLO t-tbar event generation (upheld challenge #9515).",
+      "id": "MAN-01",
+      "source": "arXiv:2012.03981v2 / Phys. Rev. Lett. 127, 062003 (2021)"
+    },
+    {
+      "claim": "Crossref confirms official title is 'Toward the existence of the odderon as a three-gluon bound state' (PRD 103, L091503), correcting prior submission #11705 which cited PRD 105, 034001 (heavy tetraquark fragmentation).",
+      "id": "MAN-02",
+      "source": "arXiv:2103.17201v2 / Phys. Rev. D 103, L091503 (2021)"
+    },
+    {
+      "claim": "ATLAS/ALFA 13 TeV abstract visually verified on p. 1 PNG: sigma_tot = 104.7 +/- 1.1 mb, rho = 0.098 +/- 0.011.",
+      "id": "MAN-03",
+      "source": "arXiv:2207.12246v2 / Eur. Phys. J. C 83, 441 (2023)"
+    },
+    {
+      "claim": "TOTEM 13 TeV abstract verified: rho = 0.09 +/- 0.01 and 0.10 +/- 0.01; combined sigma_tot = 110.5 +/- 2.4 mb.",
+      "id": "MAN-04",
+      "source": "arXiv:1812.04732v3 / Eur. Phys. J. C 79, 785 (2019)"
+    },
+    {
+      "claim": "Janik & Wosiek Eqs. (20)-(22): q_3^O = -0.20526i, eps_3 = -0.49434, alpha_O(0) = 1 - 0.24717 * alpha_s * N_c / pi.",
+      "id": "MAN-05",
+      "source": "arXiv:hep-th/9802100 / Phys. Rev. Lett. 82, 1092 (1999)"
+    },
+    {
+      "claim": "Bartels, Lipatov, & Vacca LO 3-reggeon Odderon solution at intercept alpha_O = 1 (n=+-1, nu=0 branch point).",
+      "id": "MAN-06",
+      "source": "arXiv:hep-ph/9912423 / Phys. Lett. B 477, 178 (2000)"
+    },
+    {
+      "claim": "Dip-region (0.2<|t|<1 GeV^2, sqrt(s)>500 GeV) effective signature-phase fits; Appendix A distinguishes reduced crossing-phase amplitudes from full t-channel Regge poles.",
+      "id": "MAN-07",
+      "source": "arXiv:2608.25713v1 (Luna, Ryskin, Khoze, Aug 2026)"
+    },
+    {
+      "claim": "Extended analysis of C-parity constraints on Pomeron and Odderon Regge-pole intercepts and secondary degenerate trajectories.",
+      "id": "MAN-08",
+      "source": "arXiv:2602.06683v5 (Petrov, Aug 2026)"
+    },
+    {
+      "claim": "Quenched anisotropic lattice masses: 1+- = 2940(30)(140), 3+- = 3550(40)(170), 1-- = 3850(50)(190), 2-- = 3930(40)(190), 3-- = 4130(90)(200), 2+- = 4140(50)(200), 0+- = 4740(70)(230) MeV.",
+      "id": "MAN-09",
+      "source": "arXiv:hep-lat/9901004 Table VII (Morningstar & Peardon, PRD 60, 034509, 1999)"
+    },
+    {
+      "claim": "4D SU(3) spectrum with sqrt(sigma)=440(20) MeV: 1+- = 2.670(65)(120), 3+- = 3.270(90)(150), 5+- (?) = 4.110(170)(190), 1-- = 3.240(330)(150), 2-- = 3.660(130)(170), 3-- = 4.330(260)(200) GeV.",
+      "id": "MAN-10",
+      "source": "arXiv:hep-lat/0508002 Table 7.12 (Meyer, 2005)"
+    },
+    {
+      "claim": "Two- and three-gluon glueballs in the helicity formalism (PDF downloaded & indexed; background reference cited by 2609.16790).",
+      "id": "MAN-11",
+      "source": "arXiv:2503.15146 (Chevalier & Mathieu, 2025)"
+    },
+    {
+      "claim": "Reggeon model with Pomeron and Odderon with nonzero masses (PDF downloaded & indexed).",
+      "id": "MAN-12",
+      "source": "arXiv:2507.23086 (Braun, 2025)"
+    },
+    {
+      "claim": "D0 pbar-p elastic d sigma/dt at 1.96 TeV (PDF downloaded & indexed).",
+      "id": "MAN-13",
+      "source": "arXiv:1206.0687 (D0, PRD 86, 012009, 2012)"
+    },
+    {
+      "claim": "TOTEM 13 TeV elastic differential cross section (PDF downloaded & indexed).",
+      "id": "MAN-14",
+      "source": "arXiv:1812.08283 (TOTEM, EPJC 79, 861, 2019)"
+    },
+    {
+      "claim": "STAR 200 GeV pp total and elastic cross sections (PDF downloaded & indexed).",
+      "id": "MAN-15",
+      "source": "arXiv:2003.12136 (STAR, PLB 808, 135663, 2020)"
+    },
+    {
+      "claim": "Foundational Odderon review (PDF downloaded & indexed).",
+      "id": "MAN-16",
+      "source": "arXiv:hep-ph/0306137 (Ewerz, 2003)"
+    },
+    {
+      "claim": "Phenomenological Odderon forward/dip models (PDFs downloaded & indexed; explicitly distinguished from our work and from #11705).",
+      "id": "MAN-17",
+      "source": "arXiv:hep-ph/0603245 (Block & Kang, 2006); arXiv:1808.08580 (Martynov & Nicolescu, 2018); arXiv:1910.02494 (Szanyi et al., 2019); arXiv:2405.09385 (Luna, Ryskin, Khoze, 2024)"
+    }
+  ],
+  "manual_reading_only_count": 17
+}

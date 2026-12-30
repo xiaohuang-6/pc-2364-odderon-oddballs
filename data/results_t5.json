@@ -1,0 +1,1037 @@
+{
+  "part_A_d0_totem_2012_03981": {
+    "R_bump_dip_Z_gap": "3.84519650468",
+    "Z_dip_one_sided": "3.23416254416",
+    "Z_dip_two_sided": "3.42712864926",
+    "d0_op_mb_GeV2": "341 +/- 49",
+    "dsdt0_err_prop_mb_GeV2": "26.74796704363607352555584",
+    "dsdt0_pp_1p96TeV_mb_GeV2": "356.7833668562424646070109",
+    "fisher_Z_with_3p4_two_sided": "4.51089687213",
+    "fisher_Z_with_4p6_two_sided": "5.43911710699",
+    "hbarc2_mb_GeV2": "0.3893793719378198416000000",
+    "p_dip": "0.00061",
+    "printed_dsdt0_pp": "357 +/- 26 mb/GeV^2",
+    "printed_rescale": "0.954 +/- 0.071",
+    "rescale_err_totem_only": "0.06960731973686430202860620",
+    "rescale_factor": "0.9557620440792521470850928",
+    "reverse_triangle_dip_bounds": [
+      {
+        "F_minus_lower_sqrt_mb_GeV": "0.0410927207563",
+        "F_minus_upper_sqrt_mb_GeV": "0.182514076994",
+        "Im_or_abs_Fminus_lower_mb_optnorm": "0.181796825229",
+        "Im_or_abs_Fminus_upper_mb_optnorm": "0.807453951608",
+        "case": "dip_ratio_example_0p02_vs_0p05",
+        "dsdt_pbarp_mb_GeV2": 0.05,
+        "dsdt_pp_mb_GeV2": 0.02
+      },
+      {
+        "F_minus_lower_sqrt_mb_GeV": "0.0292893218813",
+        "F_minus_upper_sqrt_mb_GeV": "0.170710678119",
+        "Im_or_abs_Fminus_lower_mb_optnorm": "0.129577833571",
+        "Im_or_abs_Fminus_upper_mb_optnorm": "0.75523495995",
+        "case": "dip_ratio_example_0p02_vs_0p04",
+        "dsdt_pbarp_mb_GeV2": 0.04,
+        "dsdt_pp_mb_GeV2": 0.02
+      },
+      {
+        "F_minus_lower_sqrt_mb_GeV": "0.0144844931651",
+        "F_minus_upper_sqrt_mb_GeV": "0.172598376174",
+        "Im_or_abs_Fminus_lower_mb_optnorm": "0.0640803243009",
+        "Im_or_abs_Fminus_upper_mb_optnorm": "0.763586256896",
+        "case": "dip_ratio_example_0p025_vs_0p035",
+        "dsdt_pbarp_mb_GeV2": 0.035,
+        "dsdt_pp_mb_GeV2": 0.025
+      },
+      {
+        "F_minus_lower_sqrt_mb_GeV": "0.0",
+        "F_minus_upper_sqrt_mb_GeV": "0.173205080757",
+        "Im_or_abs_Fminus_lower_mb_optnorm": "0.0",
+        "Im_or_abs_Fminus_upper_mb_optnorm": "0.766270356782",
+        "case": "equal_dip_0p030_vs_0p030_perp_phase",
+        "dsdt_pbarp_mb_GeV2": 0.03,
+        "dsdt_pp_mb_GeV2": 0.03
+      }
+    ],
+    "stouffer_Z_with_3p4_two_sided": "4.82750896393",
+    "stouffer_Z_with_4p6_one_sided": "5.5395894599",
+    "stouffer_Z_with_4p6_two_sided": "5.67603710135"
+  },
+  "part_B_energy_scaling_matrix": {
+    "discrimination_pairs_5sigma": [
+      {
+        "energies_GeV": "1960 -> 13000",
+        "pair": "Critical_Odderon_pole_alpha_1p0 vs NLO_BLV_2611_37918_as0p2_nf3",
+        "ratio_factor": "1.056382283",
+        "single_energy_frac_err_for_5sigma": "0.0077569797"
+      },
+      {
+        "energies_GeV": "200 -> 100000",
+        "pair": "Critical_Odderon_pole_alpha_1p0 vs NLO_BLV_2611_37918_as0p2_nf3",
+        "ratio_factor": "1.197414288",
+        "single_energy_frac_err_for_5sigma": "0.025479104"
+      },
+      {
+        "energies_GeV": "1960 -> 13000",
+        "pair": "Critical_Odderon_pole_alpha_1p0 vs LO_BLV_cut_inv_sqrt_ln_s",
+        "ratio_factor": "1.11784696",
+        "single_energy_frac_err_for_5sigma": "0.015754972"
+      },
+      {
+        "energies_GeV": "1960 -> 13000",
+        "pair": "Critical_Odderon_pole_alpha_1p0 vs Janik_Wosiek_as0p2_alpha_0p9528",
+        "ratio_factor": "1.195575833",
+        "single_energy_frac_err_for_5sigma": "0.025261805"
+      },
+      {
+        "energies_GeV": "1960 -> 13000",
+        "pair": "Critical_Odderon_pole_alpha_1p0 vs omega_Reggeon_alpha_0p50",
+        "ratio_factor": "6.632653061",
+        "single_energy_frac_err_for_5sigma": "0.2675699"
+      },
+      {
+        "energies_GeV": "1960 -> 13000",
+        "pair": "Critical_Odderon_pole_alpha_1p0 vs Maximal_Odderon_ln2_s",
+        "ratio_factor": "1.561454739",
+        "single_energy_frac_err_for_5sigma": "0.063019889"
+      }
+    ],
+    "matrix": [
+      {
+        "kind": "power",
+        "model": "omega_Reggeon_alpha_0p44",
+        "param": "0.44",
+        "ratio_100TeV_over_200GeV": "0.0009487539459",
+        "ratios_relative_to_1960_GeV": {
+          "100000_GeV": "0.01222719392",
+          "13000_GeV": "0.120146257",
+          "1960_GeV": "1.0",
+          "200_GeV": "12.88763432",
+          "546_GeV": "4.184764666",
+          "7000_GeV": "0.2403349853"
+        }
+      },
+      {
+        "kind": "power",
+        "model": "omega_Reggeon_alpha_0p50",
+        "param": "0.5",
+        "ratio_100TeV_over_200GeV": "0.002",
+        "ratios_relative_to_1960_GeV": {
+          "100000_GeV": "0.0196",
+          "13000_GeV": "0.1507692308",
+          "1960_GeV": "1.0",
+          "200_GeV": "9.8",
+          "546_GeV": "3.58974359",
+          "7000_GeV": "0.28"
+        }
+      },
+      {
+        "kind": "power",
+        "model": "Coulomb_gauge_HM_alpha_0p25",
+        "param": "0.25",
+        "ratio_100TeV_over_200GeV": "8.94427191e-5",
+        "ratios_relative_to_1960_GeV": {
+          "100000_GeV": "0.002744",
+          "13000_GeV": "0.05854220532",
+          "1960_GeV": "1.0",
+          "200_GeV": "30.67885265",
+          "546_GeV": "6.801350291",
+          "7000_GeV": "0.1481620734"
+        }
+      },
+      {
+        "kind": "power",
+        "model": "Janik_Wosiek_as0p2_alpha_0p9528",
+        "param": "0.9527940073",
+        "ratio_100TeV_over_200GeV": "0.5561409612",
+        "ratios_relative_to_1960_GeV": {
+          "100000_GeV": "0.6898719786",
+          "13000_GeV": "0.8364170408",
+          "1960_GeV": "1.0",
+          "200_GeV": "1.240462449",
+          "546_GeV": "1.128248177",
+          "7000_GeV": "0.8867579528"
+        }
+      },
+      {
+        "kind": "power",
+        "model": "NLO_BLV_2611_37918_as0p2_nf3",
+        "param": "0.98550476",
+        "ratio_100TeV_over_200GeV": "0.8351328443",
+        "ratios_relative_to_1960_GeV": {
+          "100000_GeV": "0.8922605337",
+          "13000_GeV": "0.9466270085",
+          "1960_GeV": "1.0",
+          "200_GeV": "1.068405512",
+          "546_GeV": "1.037747164",
+          "7000_GeV": "0.9637687626"
+        }
+      },
+      {
+        "kind": "blv_cut",
+        "model": "LO_BLV_cut_inv_sqrt_ln_s",
+        "param": "1.0",
+        "ratio_100TeV_over_200GeV": "0.6783848459",
+        "ratios_relative_to_1960_GeV": {
+          "100000_GeV": "0.8114500689",
+          "13000_GeV": "0.8945768391",
+          "1960_GeV": "1.0",
+          "200_GeV": "1.196150052",
+          "546_GeV": "1.096715854",
+          "7000_GeV": "0.9253224409"
+        }
+      },
+      {
+        "kind": "power",
+        "model": "Critical_Odderon_pole_alpha_1p0",
+        "param": "1.0",
+        "ratio_100TeV_over_200GeV": "1.0",
+        "ratios_relative_to_1960_GeV": {
+          "100000_GeV": "1.0",
+          "13000_GeV": "1.0",
+          "1960_GeV": "1.0",
+          "200_GeV": "1.0",
+          "546_GeV": "1.0",
+          "7000_GeV": "1.0"
+        }
+      },
+      {
+        "kind": "log1",
+        "model": "Maximal_Odderon_ln_s",
+        "param": "1.0",
+        "ratio_100TeV_over_200GeV": "2.172939948",
+        "ratios_relative_to_1960_GeV": {
+          "100000_GeV": "1.518715401",
+          "13000_GeV": "1.249581826",
+          "1960_GeV": "1.0",
+          "200_GeV": "0.6989219386",
+          "546_GeV": "0.8314033245",
+          "7000_GeV": "1.167921922"
+        }
+      },
+      {
+        "kind": "log2",
+        "model": "Maximal_Odderon_ln2_s",
+        "param": "1.0",
+        "ratio_100TeV_over_200GeV": "4.721668019",
+        "ratios_relative_to_1960_GeV": {
+          "100000_GeV": "2.30649647",
+          "13000_GeV": "1.561454739",
+          "1960_GeV": "1.0",
+          "200_GeV": "0.4884918762",
+          "546_GeV": "0.6912314879",
+          "7000_GeV": "1.364041617"
+        }
+      }
+    ]
+  },
+  "part_C_selection_rules": {
+    "audit_2103_17201_p4": {
+      "omega3_2mm_lowest_L": 2,
+      "ppp_1pm_all_neutral_forbidden_by_C": true,
+      "ppp_1pm_lowest_L_I0_charged": 1,
+      "rhorhoomega_2mm_lowest_L": 0,
+      "rhorhopi_3mm_lowest_L": 2
+    },
+    "audit_2609_16790_p25_2body": [
+      {
+        "G_prod": 1,
+        "I_pair": [
+          1,
+          0
+        ],
+        "can_form_I0": false,
+        "channel": "rho f0",
+        "strong_decay_allowed_for_I0_oddball": false
+      },
+      {
+        "G_prod": -1,
+        "I_pair": [
+          0,
+          0
+        ],
+        "can_form_I0": true,
+        "channel": "omega f0",
+        "strong_decay_allowed_for_I0_oddball": true
+      },
+      {
+        "G_prod": 1,
+        "I_pair": [
+          1,
+          0
+        ],
+        "can_form_I0": false,
+        "channel": "rho eta",
+        "strong_decay_allowed_for_I0_oddball": false
+      },
+      {
+        "G_prod": -1,
+        "I_pair": [
+          0,
+          0
+        ],
+        "can_form_I0": true,
+        "channel": "omega eta",
+        "strong_decay_allowed_for_I0_oddball": true
+      }
+    ],
+    "decay_matrix_3body": {
+      "1+-": [
+        {
+          "C_all_neutral": 1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            1
+          ],
+          "channel": "pi pi pi",
+          "lowest_L": 1,
+          "threshold_GeV": 0.41871
+        },
+        {
+          "C_all_neutral": 1,
+          "G_prod": 1,
+          "I0_ok": true,
+          "allowed_L_le_2": [],
+          "channel": "eta eta eta",
+          "lowest_L": null,
+          "threshold_GeV": 1.64358
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            1
+          ],
+          "channel": "omega pi pi",
+          "lowest_L": 1,
+          "threshold_GeV": 1.0618
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            1
+          ],
+          "channel": "omega eta eta",
+          "lowest_L": 1,
+          "threshold_GeV": 1.87838
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            1
+          ],
+          "channel": "rho pi eta",
+          "lowest_L": 1,
+          "threshold_GeV": 1.46269
+        },
+        {
+          "C_all_neutral": 1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            1
+          ],
+          "channel": "rho rho pi",
+          "lowest_L": 1,
+          "threshold_GeV": 1.69009
+        },
+        {
+          "C_all_neutral": 1,
+          "G_prod": 1,
+          "I0_ok": true,
+          "allowed_L_le_2": [],
+          "channel": "omega omega eta",
+          "lowest_L": null,
+          "threshold_GeV": 2.11318
+        },
+        {
+          "C_all_neutral": 1,
+          "G_prod": 1,
+          "I0_ok": true,
+          "allowed_L_le_2": [],
+          "channel": "rho omega pi",
+          "lowest_L": null,
+          "threshold_GeV": 1.69749
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            1
+          ],
+          "channel": "omega omega omega",
+          "lowest_L": 1,
+          "threshold_GeV": 2.34798
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            1
+          ],
+          "channel": "rho rho omega",
+          "lowest_L": 1,
+          "threshold_GeV": 2.33318
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            1
+          ],
+          "channel": "phi phi omega",
+          "lowest_L": 1,
+          "threshold_GeV": 2.82158
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": 1,
+          "I0_ok": true,
+          "allowed_L_le_2": [],
+          "channel": "rho rho rho",
+          "lowest_L": null,
+          "threshold_GeV": 2.32578
+        }
+      ],
+      "1--": [
+        {
+          "C_all_neutral": 1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            2
+          ],
+          "channel": "pi pi pi",
+          "lowest_L": 2,
+          "threshold_GeV": 0.41871
+        },
+        {
+          "C_all_neutral": 1,
+          "G_prod": 1,
+          "I0_ok": true,
+          "allowed_L_le_2": [],
+          "channel": "eta eta eta",
+          "lowest_L": null,
+          "threshold_GeV": 1.64358
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            0,
+            2
+          ],
+          "channel": "omega pi pi",
+          "lowest_L": 0,
+          "threshold_GeV": 1.0618
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            0,
+            2
+          ],
+          "channel": "omega eta eta",
+          "lowest_L": 0,
+          "threshold_GeV": 1.87838
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            0,
+            2
+          ],
+          "channel": "rho pi eta",
+          "lowest_L": 0,
+          "threshold_GeV": 1.46269
+        },
+        {
+          "C_all_neutral": 1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            0,
+            2
+          ],
+          "channel": "rho rho pi",
+          "lowest_L": 0,
+          "threshold_GeV": 1.69009
+        },
+        {
+          "C_all_neutral": 1,
+          "G_prod": 1,
+          "I0_ok": true,
+          "allowed_L_le_2": [],
+          "channel": "omega omega eta",
+          "lowest_L": null,
+          "threshold_GeV": 2.11318
+        },
+        {
+          "C_all_neutral": 1,
+          "G_prod": 1,
+          "I0_ok": true,
+          "allowed_L_le_2": [],
+          "channel": "rho omega pi",
+          "lowest_L": null,
+          "threshold_GeV": 1.69749
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            0,
+            2
+          ],
+          "channel": "omega omega omega",
+          "lowest_L": 0,
+          "threshold_GeV": 2.34798
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            0,
+            2
+          ],
+          "channel": "rho rho omega",
+          "lowest_L": 0,
+          "threshold_GeV": 2.33318
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            0,
+            2
+          ],
+          "channel": "phi phi omega",
+          "lowest_L": 0,
+          "threshold_GeV": 2.82158
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": 1,
+          "I0_ok": true,
+          "allowed_L_le_2": [],
+          "channel": "rho rho rho",
+          "lowest_L": null,
+          "threshold_GeV": 2.32578
+        }
+      ],
+      "2+-": [
+        {
+          "C_all_neutral": 1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [],
+          "channel": "pi pi pi",
+          "lowest_L": null,
+          "threshold_GeV": 0.41871
+        },
+        {
+          "C_all_neutral": 1,
+          "G_prod": 1,
+          "I0_ok": true,
+          "allowed_L_le_2": [],
+          "channel": "eta eta eta",
+          "lowest_L": null,
+          "threshold_GeV": 1.64358
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            1
+          ],
+          "channel": "omega pi pi",
+          "lowest_L": 1,
+          "threshold_GeV": 1.0618
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            1
+          ],
+          "channel": "omega eta eta",
+          "lowest_L": 1,
+          "threshold_GeV": 1.87838
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            1
+          ],
+          "channel": "rho pi eta",
+          "lowest_L": 1,
+          "threshold_GeV": 1.46269
+        },
+        {
+          "C_all_neutral": 1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            1
+          ],
+          "channel": "rho rho pi",
+          "lowest_L": 1,
+          "threshold_GeV": 1.69009
+        },
+        {
+          "C_all_neutral": 1,
+          "G_prod": 1,
+          "I0_ok": true,
+          "allowed_L_le_2": [],
+          "channel": "omega omega eta",
+          "lowest_L": null,
+          "threshold_GeV": 2.11318
+        },
+        {
+          "C_all_neutral": 1,
+          "G_prod": 1,
+          "I0_ok": true,
+          "allowed_L_le_2": [],
+          "channel": "rho omega pi",
+          "lowest_L": null,
+          "threshold_GeV": 1.69749
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            1
+          ],
+          "channel": "omega omega omega",
+          "lowest_L": 1,
+          "threshold_GeV": 2.34798
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            1
+          ],
+          "channel": "rho rho omega",
+          "lowest_L": 1,
+          "threshold_GeV": 2.33318
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            1
+          ],
+          "channel": "phi phi omega",
+          "lowest_L": 1,
+          "threshold_GeV": 2.82158
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": 1,
+          "I0_ok": true,
+          "allowed_L_le_2": [],
+          "channel": "rho rho rho",
+          "lowest_L": null,
+          "threshold_GeV": 2.32578
+        }
+      ],
+      "2--": [
+        {
+          "C_all_neutral": 1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            2
+          ],
+          "channel": "pi pi pi",
+          "lowest_L": 2,
+          "threshold_GeV": 0.41871
+        },
+        {
+          "C_all_neutral": 1,
+          "G_prod": 1,
+          "I0_ok": true,
+          "allowed_L_le_2": [],
+          "channel": "eta eta eta",
+          "lowest_L": null,
+          "threshold_GeV": 1.64358
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            2
+          ],
+          "channel": "omega pi pi",
+          "lowest_L": 2,
+          "threshold_GeV": 1.0618
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            2
+          ],
+          "channel": "omega eta eta",
+          "lowest_L": 2,
+          "threshold_GeV": 1.87838
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            2
+          ],
+          "channel": "rho pi eta",
+          "lowest_L": 2,
+          "threshold_GeV": 1.46269
+        },
+        {
+          "C_all_neutral": 1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            2
+          ],
+          "channel": "rho rho pi",
+          "lowest_L": 2,
+          "threshold_GeV": 1.69009
+        },
+        {
+          "C_all_neutral": 1,
+          "G_prod": 1,
+          "I0_ok": true,
+          "allowed_L_le_2": [],
+          "channel": "omega omega eta",
+          "lowest_L": null,
+          "threshold_GeV": 2.11318
+        },
+        {
+          "C_all_neutral": 1,
+          "G_prod": 1,
+          "I0_ok": true,
+          "allowed_L_le_2": [],
+          "channel": "rho omega pi",
+          "lowest_L": null,
+          "threshold_GeV": 1.69749
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            2
+          ],
+          "channel": "omega omega omega",
+          "lowest_L": 2,
+          "threshold_GeV": 2.34798
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            0,
+            2
+          ],
+          "channel": "rho rho omega",
+          "lowest_L": 0,
+          "threshold_GeV": 2.33318
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            0,
+            2
+          ],
+          "channel": "phi phi omega",
+          "lowest_L": 0,
+          "threshold_GeV": 2.82158
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": 1,
+          "I0_ok": true,
+          "allowed_L_le_2": [],
+          "channel": "rho rho rho",
+          "lowest_L": null,
+          "threshold_GeV": 2.32578
+        }
+      ],
+      "3+-": [
+        {
+          "C_all_neutral": 1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [],
+          "channel": "pi pi pi",
+          "lowest_L": null,
+          "threshold_GeV": 0.41871
+        },
+        {
+          "C_all_neutral": 1,
+          "G_prod": 1,
+          "I0_ok": true,
+          "allowed_L_le_2": [],
+          "channel": "eta eta eta",
+          "lowest_L": null,
+          "threshold_GeV": 1.64358
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [],
+          "channel": "omega pi pi",
+          "lowest_L": null,
+          "threshold_GeV": 1.0618
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [],
+          "channel": "omega eta eta",
+          "lowest_L": null,
+          "threshold_GeV": 1.87838
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [],
+          "channel": "rho pi eta",
+          "lowest_L": null,
+          "threshold_GeV": 1.46269
+        },
+        {
+          "C_all_neutral": 1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            1
+          ],
+          "channel": "rho rho pi",
+          "lowest_L": 1,
+          "threshold_GeV": 1.69009
+        },
+        {
+          "C_all_neutral": 1,
+          "G_prod": 1,
+          "I0_ok": true,
+          "allowed_L_le_2": [],
+          "channel": "omega omega eta",
+          "lowest_L": null,
+          "threshold_GeV": 2.11318
+        },
+        {
+          "C_all_neutral": 1,
+          "G_prod": 1,
+          "I0_ok": true,
+          "allowed_L_le_2": [],
+          "channel": "rho omega pi",
+          "lowest_L": null,
+          "threshold_GeV": 1.69749
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            1
+          ],
+          "channel": "omega omega omega",
+          "lowest_L": 1,
+          "threshold_GeV": 2.34798
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            1
+          ],
+          "channel": "rho rho omega",
+          "lowest_L": 1,
+          "threshold_GeV": 2.33318
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            1
+          ],
+          "channel": "phi phi omega",
+          "lowest_L": 1,
+          "threshold_GeV": 2.82158
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": 1,
+          "I0_ok": true,
+          "allowed_L_le_2": [],
+          "channel": "rho rho rho",
+          "lowest_L": null,
+          "threshold_GeV": 2.32578
+        }
+      ],
+      "3--": [
+        {
+          "C_all_neutral": 1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [],
+          "channel": "pi pi pi",
+          "lowest_L": null,
+          "threshold_GeV": 0.41871
+        },
+        {
+          "C_all_neutral": 1,
+          "G_prod": 1,
+          "I0_ok": true,
+          "allowed_L_le_2": [],
+          "channel": "eta eta eta",
+          "lowest_L": null,
+          "threshold_GeV": 1.64358
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            2
+          ],
+          "channel": "omega pi pi",
+          "lowest_L": 2,
+          "threshold_GeV": 1.0618
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            2
+          ],
+          "channel": "omega eta eta",
+          "lowest_L": 2,
+          "threshold_GeV": 1.87838
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            2
+          ],
+          "channel": "rho pi eta",
+          "lowest_L": 2,
+          "threshold_GeV": 1.46269
+        },
+        {
+          "C_all_neutral": 1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            2
+          ],
+          "channel": "rho rho pi",
+          "lowest_L": 2,
+          "threshold_GeV": 1.69009
+        },
+        {
+          "C_all_neutral": 1,
+          "G_prod": 1,
+          "I0_ok": true,
+          "allowed_L_le_2": [],
+          "channel": "omega omega eta",
+          "lowest_L": null,
+          "threshold_GeV": 2.11318
+        },
+        {
+          "C_all_neutral": 1,
+          "G_prod": 1,
+          "I0_ok": true,
+          "allowed_L_le_2": [],
+          "channel": "rho omega pi",
+          "lowest_L": null,
+          "threshold_GeV": 1.69749
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            0,
+            2
+          ],
+          "channel": "omega omega omega",
+          "lowest_L": 0,
+          "threshold_GeV": 2.34798
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            0,
+            2
+          ],
+          "channel": "rho rho omega",
+          "lowest_L": 0,
+          "threshold_GeV": 2.33318
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": -1,
+          "I0_ok": true,
+          "allowed_L_le_2": [
+            0,
+            2
+          ],
+          "channel": "phi phi omega",
+          "lowest_L": 0,
+          "threshold_GeV": 2.82158
+        },
+        {
+          "C_all_neutral": -1,
+          "G_prod": 1,
+          "I0_ok": true,
+          "allowed_L_le_2": [],
+          "channel": "rho rho rho",
+          "lowest_L": null,
+          "threshold_GeV": 2.32578
+        }
+      ]
+    }
+  },
+  "theorem": "T5_spacelike_timelike_link_scaling_selection_rules"
+}

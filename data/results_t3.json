@@ -1,0 +1,505 @@
+{
+  "part_A_nogo_counterexamples": {
+    "credit": "Explicitly acknowledges reviewer Schuture's two-step counterexample on OpenRSI issue #11705 (comment 8168690381).",
+    "statement": "For any alpha(0) < J, t1 <= 0, alpha'(t1) > 0, t0 < M^2, and eps > 0, there exists a Herglotz function with Im alpha >= 0 and c_inf >= 0 matching alpha(0), alpha'(t1), and Re alpha(M^2) = J whose narrow-width ratio Gamma_BW = Im alpha(M^2) / (M Re alpha'(M^2)) < eps. Thus inf Gamma_BW = 0 without an added upper bound on Re alpha'(M^2).",
+    "threshold_3pi": [
+      {
+        "Gamma_BW_GeV": "0.482411364162758",
+        "Re_alphap_M2": "0.133778425606394",
+        "b_GeV_m2": "0.138718601041559",
+        "excess_E_M2": "-9.07805127664",
+        "h1_Im_alpha_M2": "0.271052177727772",
+        "h2": "0.0",
+        "herglotz_valid": true,
+        "label": "single_step_h2_0",
+        "pole_Gamma_GeV": "0.481478812047",
+        "pole_II_found": true,
+        "pole_M_GeV": "4.20740573223",
+        "s1_GeV2": "0.1753190439",
+        "s2_over_M2": "1.1",
+        "threshold": "3pi (9 m_pi^2)"
+      },
+      {
+        "Gamma_BW_GeV": "0.283129603521676",
+        "Re_alphap_M2": "0.274548523862141",
+        "b_GeV_m2": "0.100051101394536",
+        "excess_E_M2": "-10.4604600209",
+        "h1_Im_alpha_M2": "0.326477821775908",
+        "h2": "1.0",
+        "herglotz_valid": true,
+        "label": "schuture_1p1_h2_1",
+        "pole_Gamma_GeV": "0.281217926277",
+        "pole_II_found": true,
+        "pole_M_GeV": "4.23446725524",
+        "s1_GeV2": "0.1753190439",
+        "s2_over_M2": "1.1",
+        "threshold": "3pi (9 m_pi^2)"
+      },
+      {
+        "Gamma_BW_GeV": "0.236036398624826",
+        "Re_alphap_M2": "0.320369564409567",
+        "b_GeV_m2": "0.109620766243741",
+        "excess_E_M2": "-10.2374326665",
+        "h1_Im_alpha_M2": "0.317599288491402",
+        "h2": "0.6",
+        "herglotz_valid": true,
+        "label": "delta_0p05_h2_0p6",
+        "pole_Gamma_GeV": "0.233223690551",
+        "pole_II_found": true,
+        "pole_M_GeV": "4.24970509261",
+        "s1_GeV2": "0.1753190439",
+        "s2_over_M2": "1.05",
+        "threshold": "3pi (9 m_pi^2)"
+      },
+      {
+        "Gamma_BW_GeV": "0.102374472108341",
+        "Re_alphap_M2": "0.739230699032547",
+        "b_GeV_m2": "0.113456556610453",
+        "excess_E_M2": "-10.2415102123",
+        "h1_Im_alpha_M2": "0.317849080834894",
+        "h2": "0.35",
+        "herglotz_valid": true,
+        "label": "delta_0p01_h2_0p35",
+        "pole_Gamma_GeV": "0.0234523086007",
+        "pole_II_found": true,
+        "pole_M_GeV": "4.24999831774",
+        "s1_GeV2": "0.1753190439",
+        "s2_over_M2": "1.01",
+        "threshold": "3pi (9 m_pi^2)"
+      },
+      {
+        "Gamma_BW_GeV": "0.0201261345880512",
+        "Re_alphap_M2": "3.72061643953292",
+        "b_GeV_m2": "0.117392917512559",
+        "excess_E_M2": "-10.1570695255",
+        "h1_Im_alpha_M2": "0.314502834292733",
+        "h2": "0.2",
+        "herglotz_valid": true,
+        "label": "delta_0p001_h2_0p2",
+        "pole_Gamma_GeV": "0.274181826053",
+        "pole_II_found": true,
+        "pole_M_GeV": "4.54004647836",
+        "s1_GeV2": "0.1753190439",
+        "s2_over_M2": "1.001",
+        "threshold": "3pi (9 m_pi^2)"
+      },
+      {
+        "Gamma_BW_GeV": "0.00277050560239591",
+        "Re_alphap_M2": "27.1789450562942",
+        "b_GeV_m2": "0.117541948970458",
+        "excess_E_M2": "-10.2000408717",
+        "h1_Im_alpha_M2": "0.316257562091829",
+        "h2": "0.15",
+        "herglotz_valid": true,
+        "label": "delta_1e-4_h2_0p15",
+        "pole_Gamma_GeV": "0.366652529114",
+        "pole_II_found": true,
+        "pole_M_GeV": "4.57435376293",
+        "s1_GeV2": "0.1753190439",
+        "s2_over_M2": "1.0001",
+        "threshold": "3pi (9 m_pi^2)"
+      },
+      {
+        "Gamma_BW_GeV": "4.19597178751431e-5",
+        "Re_alphap_M2": "1804.58970545862",
+        "b_GeV_m2": "0.117688911204631",
+        "excess_E_M2": "-10.2433067554",
+        "h1_Im_alpha_M2": "0.318024314670011",
+        "h2": "0.1",
+        "herglotz_valid": true,
+        "label": "delta_1e-6_h2_0p10",
+        "pole_Gamma_GeV": "0.452442311578",
+        "pole_II_found": true,
+        "pole_M_GeV": "4.60357077159",
+        "s1_GeV2": "0.1753190439",
+        "s2_over_M2": "1.000001",
+        "threshold": "3pi (9 m_pi^2)"
+      }
+    ],
+    "threshold_rhow": [
+      {
+        "Gamma_BW_GeV": "1.79957437561395",
+        "Re_alphap_M2": "0.128013847746974",
+        "b_GeV_m2": "0.148258698509145",
+        "excess_E_M2": "-2.80366668096",
+        "h1_Im_alpha_M2": "0.967555848542639",
+        "h2": "0.0",
+        "herglotz_valid": true,
+        "label": "single_step_h2_0",
+        "pole_Gamma_GeV": "1.72794857317",
+        "pole_II_found": true,
+        "pole_M_GeV": "4.31715058502",
+        "s1_GeV2": "2.427114726",
+        "s2_over_M2": "1.1",
+        "threshold": "rho-omega"
+      },
+      {
+        "Gamma_BW_GeV": "1.03689077268395",
+        "Re_alphap_M2": "0.267605186093089",
+        "b_GeV_m2": "0.111541989484267",
+        "excess_E_M2": "-2.90306855126",
+        "h1_Im_alpha_M2": "1.16540486236564",
+        "h2": "1.0",
+        "herglotz_valid": true,
+        "label": "schuture_1p1_h2_1",
+        "pole_Gamma_GeV": "1.16201585981",
+        "pole_II_found": true,
+        "pole_M_GeV": "4.75037314797",
+        "s1_GeV2": "2.427114726",
+        "s2_over_M2": "1.1",
+        "threshold": "rho-omega"
+      },
+      {
+        "Gamma_BW_GeV": "0.368811497915395",
+        "Re_alphap_M2": "0.732470872236917",
+        "b_GeV_m2": "0.124643742917412",
+        "excess_E_M2": "-2.88385902775",
+        "h1_Im_alpha_M2": "1.13460345419019",
+        "h2": "0.35",
+        "herglotz_valid": true,
+        "label": "delta_0p01_h2_0p35",
+        "pole_Gamma_GeV": "1.76021069799",
+        "pole_II_found": true,
+        "pole_M_GeV": "4.79391837937",
+        "s1_GeV2": "2.427114726",
+        "s2_over_M2": "1.01",
+        "threshold": "rho-omega"
+      },
+      {
+        "Gamma_BW_GeV": "0.00989212652349935",
+        "Re_alphap_M2": "27.1722190769805",
+        "b_GeV_m2": "0.128673119332231",
+        "excess_E_M2": "-2.87923056685",
+        "h1_Im_alpha_M2": "1.12892232194168",
+        "h2": "0.15",
+        "herglotz_valid": true,
+        "label": "delta_1e-4_h2_0p15",
+        "pole_Gamma_GeV": "1.94502010787",
+        "pole_II_found": true,
+        "pole_M_GeV": "4.77128618475",
+        "s1_GeV2": "2.427114726",
+        "s2_over_M2": "1.0001",
+        "threshold": "rho-omega"
+      },
+      {
+        "Gamma_BW_GeV": "0.00014978120794232",
+        "Re_alphap_M2": "1804.58294190505",
+        "b_GeV_m2": "0.128882265135406",
+        "excess_E_M2": "-2.88159921358",
+        "h1_Im_alpha_M2": "1.1352289740567",
+        "h2": "0.1",
+        "herglotz_valid": true,
+        "label": "delta_1e-6_h2_0p10",
+        "pole_Gamma_GeV": "2.00470821718",
+        "pole_II_found": true,
+        "pole_M_GeV": "4.78841730069",
+        "s1_GeV2": "2.427114726",
+        "s2_over_M2": "1.000001",
+        "threshold": "rho-omega"
+      }
+    ]
+  },
+  "part_B_unconditional_excess_and_conditional_models": {
+    "conditional_slope_capped_Gamma_min": [
+      {
+        "Gamma_if_Im_eq_h1_3pi_GeV": "0.4302415519",
+        "Gamma_if_Im_eq_h1_rhow_GeV": "1.535802934",
+        "Lambda_prime_GeV_m2": "0.15"
+      },
+      {
+        "Gamma_if_Im_eq_h1_3pi_GeV": "0.2581449312",
+        "Gamma_if_Im_eq_h1_rhow_GeV": "0.9214817605",
+        "Lambda_prime_GeV_m2": "0.25"
+      },
+      {
+        "Gamma_if_Im_eq_h1_3pi_GeV": "0.1290724656",
+        "Gamma_if_Im_eq_h1_rhow_GeV": "0.4607408803",
+        "Lambda_prime_GeV_m2": "0.50"
+      },
+      {
+        "Gamma_if_Im_eq_h1_3pi_GeV": "0.06453623279",
+        "Gamma_if_Im_eq_h1_rhow_GeV": "0.2303704401",
+        "Lambda_prime_GeV_m2": "1.00"
+      },
+      {
+        "Gamma_if_Im_eq_h1_3pi_GeV": "0.0322681164",
+        "Gamma_if_Im_eq_h1_rhow_GeV": "0.1151852201",
+        "Lambda_prime_GeV_m2": "2.00"
+      },
+      {
+        "Gamma_if_Im_eq_h1_3pi_GeV": "0.01290724656",
+        "Gamma_if_Im_eq_h1_rhow_GeV": "0.04607408803",
+        "Lambda_prime_GeV_m2": "5.00"
+      }
+    ],
+    "excess_checks_3pi": [
+      {
+        "E_at_0": "-9.07805127664",
+        "E_obs_t1": "-2.36",
+        "I_h2_above_M2": "0.0",
+        "alpha_p_0": "0.630841909107",
+        "bound_holds": true,
+        "h1_min_if_single_step": "0.0704648079135",
+        "label": "single_step_h2_0",
+        "neg_I_h1_below_M2_plus_tail": "9.07805127664"
+      },
+      {
+        "E_at_0": "-10.4604600209",
+        "E_obs_t1": "-2.36",
+        "I_h2_above_M2": "0.473901147562",
+        "alpha_p_0": "0.709209751751",
+        "bound_holds": true,
+        "h1_min_if_single_step": "0.0704648079135",
+        "label": "schuture_1p1_h2_1",
+        "neg_I_h1_below_M2_plus_tail": "10.9343611684"
+      },
+      {
+        "E_at_0": "-10.2374326665",
+        "E_obs_t1": "-2.36",
+        "I_h2_above_M2": "0.399569590848",
+        "alpha_p_0": "0.696566477693",
+        "bound_holds": true,
+        "h1_min_if_single_step": "0.0704648079135",
+        "label": "delta_0p05_h2_0p6",
+        "neg_I_h1_below_M2_plus_tail": "10.6370022573"
+      },
+      {
+        "E_at_0": "-10.2415102123",
+        "E_obs_t1": "-2.36",
+        "I_h2_above_M2": "0.403858064151",
+        "alpha_p_0": "0.696797631084",
+        "bound_holds": true,
+        "h1_min_if_single_step": "0.0704648079135",
+        "label": "delta_0p01_h2_0p35",
+        "neg_I_h1_below_M2_plus_tail": "10.6453682765"
+      },
+      {
+        "E_at_0": "-10.1570695255",
+        "E_obs_t1": "-2.36",
+        "I_h2_above_M2": "0.376226610637",
+        "alpha_p_0": "0.692010744077",
+        "bound_holds": true,
+        "h1_min_if_single_step": "0.0704648079135",
+        "label": "delta_0p001_h2_0p2",
+        "neg_I_h1_below_M2_plus_tail": "10.5332961362"
+      },
+      {
+        "E_at_0": "-10.2000408717",
+        "E_obs_t1": "-2.36",
+        "I_h2_above_M2": "0.392024424981",
+        "alpha_p_0": "0.694446761433",
+        "bound_holds": true,
+        "h1_min_if_single_step": "0.0704648079135",
+        "label": "delta_1e-4_h2_0p15",
+        "neg_I_h1_below_M2_plus_tail": "10.5920652967"
+      },
+      {
+        "E_at_0": "-10.2433067554",
+        "E_obs_t1": "-2.36",
+        "I_h2_above_M2": "0.407930434371",
+        "alpha_p_0": "0.696899475932",
+        "bound_holds": true,
+        "h1_min_if_single_step": "0.0704648079135",
+        "label": "delta_1e-6_h2_0p10",
+        "neg_I_h1_below_M2_plus_tail": "10.6512371898"
+      }
+    ],
+    "sqrt_threshold_model_dependent": {
+      "Gamma_BW_GeV": "10.9670485628",
+      "Im_alpha_M2": "2.62051892665",
+      "Re_alphap_M2": "0.0568916125609",
+      "b_GeV_m2": "0.0568916125609",
+      "c_GeV_m1": "0.671839593891",
+      "herglotz_valid": true,
+      "model": "Im_alpha(s) = c * sqrt(s - s0) * Theta(s - s0) (model-dependent benchmark, s0=rho-omega)",
+      "note": "Exact closed-form square-root model; yields different (larger) Gamma_BW than single-step model because Im alpha grows as sqrt(s) while Re alpha' stays constant = b above threshold!",
+      "s0_GeV2": "2.426"
+    },
+    "statement": "E_obs(t1) = J - alpha(0) - alpha'(t1)*M^2 >= E(0) = I_<(M^2) + I_>(M^2) >= I_<(M^2) unconditionally, since the twice-subtracted kernel 1/(u^2*(u-1)) > 0 for all u = s/M^2 > 1."
+  },
+  "part_C_scale_invariant_regge_diagnostics": {
+    "ols_audit_hep_ph_0507205": [
+      {
+        "delta_alpha_0": "0.008642",
+        "delta_alpha_p": "-0.002824",
+        "model": "H_eff^g (hep-ph/0507205)",
+        "ols_alpha_0": "-0.871358",
+        "ols_alpha_p": "0.227176",
+        "points_J_M": [
+          [
+            3,
+            4.15
+          ],
+          [
+            5,
+            5.05
+          ],
+          [
+            7,
+            5.9
+          ]
+        ],
+        "printed_alpha_0": -0.88,
+        "printed_alpha_p": 0.23
+      },
+      {
+        "delta_alpha_0": "-0.001579",
+        "delta_alpha_p": "-0.000895",
+        "model": "H_M (hep-ph/0507205)",
+        "ols_alpha_0": "0.248421",
+        "ols_alpha_p": "0.179105",
+        "points_J_M": [
+          [
+            3,
+            3.92
+          ],
+          [
+            5,
+            5.15
+          ],
+          [
+            7,
+            6.14
+          ]
+        ],
+        "printed_alpha_0": 0.25,
+        "printed_alpha_p": 0.18
+      }
+    ],
+    "pomeron_2609_16790_p24_check": {
+      "discrepancy_flag": true,
+      "exact_M_GeV": "1.91833260933",
+      "formula": "1.08 + 0.25 * M^2 = 2",
+      "printed_2609_16790_p24": "2.1-2.2 GeV"
+    },
+    "spectra_diagnostics": [
+      {
+        "E_at_alpha0_0p95_ap_0p25": "-2.214225",
+        "E_at_alpha0_1p00_ap_0p25": "-2.264225",
+        "M_1mm_GeV": 3.85,
+        "M_3mm_GeV": 4.13,
+        "M_5mm_GeV": null,
+        "R_31_from_r0M": "1.070213 +/- 0.023361",
+        "R_31_needed_for_alpha0_ge_0": "1.732051",
+        "R_31_scale_invariant": "1.072727",
+        "R_31_sq": "1.150744",
+        "alpha_0_if_1mm_3mm_linear": "-12.267544",
+        "alpha_0_if_linear_ap_0p25": "-1.264225",
+        "alpha_p_crit_for_alpha0_0p95": "0.120186",
+        "alpha_p_crit_for_alpha0_1p00": "0.117255",
+        "alpha_p_if_1mm_3mm_linear_GeV_m2": "0.895095",
+        "name": "Morningstar_Peardon_1999",
+        "sigma_below_sqrt3": "28.33",
+        "source": "arXiv:hep-lat/9901004 Table VII (PRD 60, 034509)",
+        "supports_1mm_3mm_same_linear_alpha0_ge_0": false
+      },
+      {
+        "E_at_alpha0_0p95_ap_0p25": "-2.637225",
+        "E_at_alpha0_1p00_ap_0p25": "-2.687225",
+        "M_1mm_GeV": 3.24,
+        "M_3mm_GeV": 4.33,
+        "M_5mm_GeV": null,
+        "R_31_needed_for_alpha0_ge_0": "1.732051",
+        "R_31_scale_invariant": "1.336420",
+        "R_31_sq": "1.786018",
+        "alpha_0_if_1mm_3mm_linear": "-1.544472",
+        "alpha_0_if_linear_ap_0p25": "-1.687225",
+        "alpha_p_crit_for_alpha0_0p95": "0.109340",
+        "alpha_p_crit_for_alpha0_1p00": "0.106673",
+        "alpha_p_if_1mm_3mm_linear_GeV_m2": "0.242386",
+        "name": "Meyer_2005",
+        "source": "arXiv:hep-lat/0508002 Table 7.12 (sqrt(sigma)=440(20) MeV)",
+        "supports_1mm_3mm_same_linear_alpha0_ge_0": false
+      },
+      {
+        "E_at_alpha0_0p95_ap_0p25": "-2.360000",
+        "E_at_alpha0_1p00_ap_0p25": "-2.410000",
+        "M_1mm_GeV": 3.83,
+        "M_3mm_GeV": 4.2,
+        "M_5mm_GeV": null,
+        "R_31_from_r0M": "1.097430 +/- 0.006358",
+        "R_31_needed_for_alpha0_ge_0": "1.732051",
+        "R_31_scale_invariant": "1.096606",
+        "R_31_sq": "1.202544",
+        "alpha_0_if_1mm_3mm_linear": "-8.874390",
+        "alpha_0_if_linear_ap_0p25": "-1.410000",
+        "alpha_p_crit_for_alpha0_0p95": "0.116213",
+        "alpha_p_crit_for_alpha0_1p00": "0.113379",
+        "alpha_p_if_1mm_3mm_linear_GeV_m2": "0.673151",
+        "name": "Chen_et_al_2006",
+        "sigma_below_sqrt3": "99.81",
+        "source": "arXiv:hep-lat/0510074 Table XXI (PRD 73, 014516, r0^-1=410(20) MeV)",
+        "supports_1mm_3mm_same_linear_alpha0_ge_0": false
+      },
+      {
+        "M_1mm_GeV": 4.03,
+        "M_3mm_GeV": null,
+        "M_5mm_GeV": null,
+        "name": "Athenodorou_Teper_2020",
+        "source": "arXiv:2007.06422 Table 18 (JHEP 11 (2020) 172, r0=0.472(5) fm)"
+      },
+      {
+        "E_at_alpha0_0p95_ap_0p25": "-2.255625",
+        "E_at_alpha0_1p00_ap_0p25": "-2.305625",
+        "M_1mm_GeV": 3.95,
+        "M_3mm_GeV": 4.15,
+        "M_5mm_GeV": 5.05,
+        "R_31_needed_for_alpha0_ge_0": "1.732051",
+        "R_31_scale_invariant": "1.050633",
+        "R_31_sq": "1.103830",
+        "R_53_scale_invariant": "1.216867",
+        "alpha_0_35_linear": "-1.160024",
+        "alpha_0_if_1mm_3mm_linear": "-18.262346",
+        "alpha_0_if_linear_ap_0p25": "-1.305625",
+        "alpha_p_35_linear_GeV_m2": "0.241546",
+        "alpha_p_crit_for_alpha0_0p95": "0.119030",
+        "alpha_p_crit_for_alpha0_1p00": "0.116127",
+        "alpha_p_if_1mm_3mm_linear_GeV_m2": "1.234568",
+        "name": "Llanes_Estrada_Heff_2006",
+        "source": "arXiv:hep-ph/0507205 Table I (Coulomb gauge H_eff^g)",
+        "supports_1mm_3mm_same_linear_alpha0_ge_0": false
+      },
+      {
+        "E_at_alpha0_0p95_ap_0p25": "-1.791600",
+        "E_at_alpha0_1p00_ap_0p25": "-1.841600",
+        "M_1mm_GeV": 3.49,
+        "M_3mm_GeV": 3.92,
+        "M_5mm_GeV": 5.15,
+        "R_31_needed_for_alpha0_ge_0": "1.732051",
+        "R_31_scale_invariant": "1.123209",
+        "R_31_sq": "1.261599",
+        "R_53_scale_invariant": "1.313776",
+        "alpha_0_35_linear": "0.245202",
+        "alpha_0_if_1mm_3mm_linear": "-6.645294",
+        "alpha_0_if_linear_ap_0p25": "-0.841600",
+        "alpha_p_35_linear_GeV_m2": "0.179274",
+        "alpha_p_crit_for_alpha0_0p95": "0.133408",
+        "alpha_p_crit_for_alpha0_1p00": "0.130154",
+        "alpha_p_if_1mm_3mm_linear_GeV_m2": "0.627687",
+        "name": "Llanes_Estrada_HM_2006",
+        "source": "arXiv:hep-ph/0507205 Table I (Constituent H_M)",
+        "supports_1mm_3mm_same_linear_alpha0_ge_0": false
+      },
+      {
+        "E_at_alpha0_0p95_ap_0p25": "-5.375625",
+        "E_at_alpha0_1p00_ap_0p25": "-5.425625",
+        "M_1mm_GeV": 5.05,
+        "M_3mm_GeV": 5.45,
+        "M_5mm_GeV": null,
+        "R_31_needed_for_alpha0_ge_0": "1.732051",
+        "R_31_scale_invariant": "1.079208",
+        "R_31_sq": "1.164690",
+        "alpha_0_if_1mm_3mm_linear": "-11.144048",
+        "alpha_0_if_linear_ap_0p25": "-4.425625",
+        "alpha_p_crit_for_alpha0_0p95": "0.069018",
+        "alpha_p_crit_for_alpha0_1p00": "0.067334",
+        "alpha_p_if_1mm_3mm_linear_GeV_m2": "0.476190",
+        "name": "Chen_Zhu_QCDSR_SetII_2021",
+        "source": "arXiv:2103.17201 Table I (PRD 103, L091503, Set-II)",
+        "supports_1mm_3mm_same_linear_alpha0_ge_0": false
+      }
+    ]
+  },
+  "symbolic_identities_verified": true,
+  "theorem": "T3_Herglotz_continuation_nogo_excess_scale_invariant_Regge"
+}
